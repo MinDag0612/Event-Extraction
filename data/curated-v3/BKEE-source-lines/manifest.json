@@ -1,0 +1,23 @@
+{
+  "train": {
+    "documents": 632,
+    "lines": 12601,
+    "whitespace_only": 15,
+    "events": 5351,
+    "arguments": 9729
+  },
+  "dev": {
+    "documents": 223,
+    "lines": 4675,
+    "whitespace_only": 0,
+    "events": 1799,
+    "arguments": 3290
+  },
+  "test": {
+    "documents": 211,
+    "lines": 4042,
+    "whitespace_only": 4,
+    "events": 1567,
+    "arguments": 2991
+  }
+}
