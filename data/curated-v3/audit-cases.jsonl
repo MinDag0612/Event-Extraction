@@ -1,0 +1,97 @@
+{"type": "empty_events", "dataset": "BKEE", "split": "dev", "line": 68, "id": "EV-dev-0068"}
+{"type": "empty_events", "dataset": "BKEE", "split": "dev", "line": 69, "id": "EV-dev-0069"}
+{"type": "empty_events", "dataset": "BKEE", "split": "dev", "line": 189, "id": "EV-dev-0189"}
+{"type": "discontinuous_brat_mention", "dataset": "BKEE", "split": "dev", "id": "EV-dev-0032", "annotation": "T1", "offsets": [[78, 111], [112, 117]]}
+{"type": "discontinuous_brat_mention", "dataset": "BKEE", "split": "dev", "id": "EV-dev-0032", "annotation": "T9", "offsets": [[98, 111], [112, 115]]}
+{"type": "cross_line_brat_event", "dataset": "BKEE", "split": "dev", "id": "EV-dev-0032", "event": "E1", "source_lines": [2, 3]}
+{"type": "cross_line_brat_event", "dataset": "BKEE", "split": "dev", "id": "EV-dev-0050", "event": "E4", "source_lines": [8, 9]}
+{"type": "discontinuous_brat_mention", "dataset": "BKEE", "split": "dev", "id": "EV-dev-0086", "annotation": "T1", "offsets": [[78, 111], [112, 117]]}
+{"type": "discontinuous_brat_mention", "dataset": "BKEE", "split": "dev", "id": "EV-dev-0086", "annotation": "T9", "offsets": [[98, 111], [112, 115]]}
+{"type": "cross_line_brat_event", "dataset": "BKEE", "split": "dev", "id": "EV-dev-0086", "event": "E1", "source_lines": [2, 3]}
+{"type": "discontinuous_brat_mention", "dataset": "BKEE", "split": "dev", "id": "EV-dev-0146", "annotation": "T17", "offsets": [[810, 834], [835, 843]]}
+{"type": "cross_line_brat_event", "dataset": "BKEE", "split": "dev", "id": "EV-dev-0146", "event": "E5", "source_lines": [10, 11]}
+{"type": "cross_line_brat_event", "dataset": "BKEE", "split": "dev", "id": "EV-dev-0161", "event": "E4", "source_lines": [15, 16]}
+{"type": "cross_line_brat_event", "dataset": "BKEE", "split": "dev", "id": "EV-dev-0193", "event": "E7", "source_lines": [9, 10]}
+{"type": "cross_line_brat_event", "dataset": "BKEE", "split": "dev", "id": "EV-dev-0198", "event": "E2", "source_lines": [3, 4]}
+{"type": "empty_events", "dataset": "BKEE", "split": "test", "line": 3, "id": "EV-test-0003"}
+{"type": "empty_events", "dataset": "BKEE", "split": "test", "line": 71, "id": "EV-test-0071"}
+{"type": "empty_events", "dataset": "BKEE", "split": "test", "line": 76, "id": "EV-test-0076"}
+{"type": "empty_events", "dataset": "BKEE", "split": "test", "line": 99, "id": "EV-test-0099"}
+{"type": "empty_events", "dataset": "BKEE", "split": "test", "line": 157, "id": "EV-test-0157"}
+{"type": "discontinuous_brat_mention", "dataset": "BKEE", "split": "test", "id": "EV-test-0019", "annotation": "T8", "offsets": [[535, 544], [545, 596]]}
+{"type": "cross_line_brat_event", "dataset": "BKEE", "split": "test", "id": "EV-test-0019", "event": "E3", "source_lines": [4, 5]}
+{"type": "cross_line_brat_event", "dataset": "BKEE", "split": "test", "id": "EV-test-0058", "event": "E3", "source_lines": [3, 4]}
+{"type": "discontinuous_brat_mention", "dataset": "BKEE", "split": "test", "id": "EV-test-0148", "annotation": "T7", "offsets": [[72, 80], [81, 84]]}
+{"type": "cross_line_brat_event", "dataset": "BKEE", "split": "test", "id": "EV-test-0148", "event": "E3", "source_lines": [2, 3]}
+{"type": "cross_line_brat_event", "dataset": "BKEE", "split": "test", "id": "EV-test-0148", "event": "E4", "source_lines": [2, 3]}
+{"type": "discontinuous_brat_mention", "dataset": "BKEE", "split": "test", "id": "EV-test-0168", "annotation": "T7", "offsets": [[72, 80], [81, 84]]}
+{"type": "cross_line_brat_event", "dataset": "BKEE", "split": "test", "id": "EV-test-0168", "event": "E3", "source_lines": [2, 3]}
+{"type": "cross_line_brat_event", "dataset": "BKEE", "split": "test", "id": "EV-test-0168", "event": "E4", "source_lines": [2, 3]}
+{"type": "brat_surface_mismatch", "dataset": "BKEE", "split": "test", "id": "EV-test-0191", "annotation": "T3", "offsets": [[0, 283]], "source_surface": "Agribank : Phá_sản ALCII không ảnh_hưởng hoạt_động của ngân_hàng .", "offset_surface": "Agribank : Phá_sản ALCII không ảnh_hưởng hoạt_động của ngân_hàng .\nNgân_hàng Nông_nghiệp và Phát_triển nông_thôn Việt_Nam ( Agribank ) vừa phát thông_cáo về hiện_tượng công_nhân tại một_số địa_phương xin nghỉ_việc để đến ngân_hàng rút_tiền do ảnh_hưởng của tin_đồn thất_thiệt - Agrib"}
+{"type": "discontinuous_brat_mention", "dataset": "BKEE", "split": "test", "id": "EV-test-0198", "annotation": "T9", "offsets": [[167, 175], [176, 179]]}
+{"type": "cross_line_brat_event", "dataset": "BKEE", "split": "test", "id": "EV-test-0198", "event": "E4", "source_lines": [3, 4]}
+{"type": "whitespace_only_line", "dataset": "BKEE", "split": "test", "id": "EV-test-0185", "index_line": 3436, "char_span": [3832, 3833]}
+{"type": "whitespace_only_line", "dataset": "BKEE", "split": "test", "id": "EV-test-0185", "index_line": 3437, "char_span": [3834, 3835]}
+{"type": "whitespace_only_line", "dataset": "BKEE", "split": "test", "id": "EV-test-0185", "index_line": 3457, "char_span": [5289, 5290]}
+{"type": "whitespace_only_line", "dataset": "BKEE", "split": "test", "id": "EV-test-0185", "index_line": 3458, "char_span": [5291, 5292]}
+{"type": "empty_events", "dataset": "BKEE", "split": "train", "line": 29, "id": "EV-train-0029"}
+{"type": "empty_events", "dataset": "BKEE", "split": "train", "line": 76, "id": "EV-train-0076"}
+{"type": "empty_events", "dataset": "BKEE", "split": "train", "line": 295, "id": "EV-train-0295"}
+{"type": "empty_events", "dataset": "BKEE", "split": "train", "line": 381, "id": "EV-train-0381"}
+{"type": "empty_events", "dataset": "BKEE", "split": "train", "line": 390, "id": "EV-train-0390"}
+{"type": "empty_events", "dataset": "BKEE", "split": "train", "line": 415, "id": "EV-train-0415"}
+{"type": "empty_events", "dataset": "BKEE", "split": "train", "line": 452, "id": "EV-train-0452"}
+{"type": "empty_events", "dataset": "BKEE", "split": "train", "line": 624, "id": "EV-train-0624"}
+{"type": "empty_events", "dataset": "BKEE", "split": "train", "line": 626, "id": "EV-train-0626"}
+{"type": "discontinuous_brat_mention", "dataset": "BKEE", "split": "train", "id": "EV-train-0007", "annotation": "T6", "offsets": [[137, 145], [146, 149]]}
+{"type": "cross_line_brat_event", "dataset": "BKEE", "split": "train", "id": "EV-train-0007", "event": "E2", "source_lines": [3, 4]}
+{"type": "discontinuous_brat_mention", "dataset": "BKEE", "split": "train", "id": "EV-train-0015", "annotation": "T9", "offsets": [[167, 175], [176, 179]]}
+{"type": "cross_line_brat_event", "dataset": "BKEE", "split": "train", "id": "EV-train-0015", "event": "E4", "source_lines": [3, 4]}
+{"type": "discontinuous_brat_mention", "dataset": "BKEE", "split": "train", "id": "EV-train-0130", "annotation": "T43", "offsets": [[2326, 2346], [2347, 2350]]}
+{"type": "cross_line_brat_event", "dataset": "BKEE", "split": "train", "id": "EV-train-0130", "event": "E15", "source_lines": [17, 18]}
+{"type": "discontinuous_brat_mention", "dataset": "BKEE", "split": "train", "id": "EV-train-0131", "annotation": "T17", "offsets": [[810, 834], [835, 843]]}
+{"type": "cross_line_brat_event", "dataset": "BKEE", "split": "train", "id": "EV-train-0131", "event": "E5", "source_lines": [10, 11]}
+{"type": "brat_surface_mismatch", "dataset": "BKEE", "split": "train", "id": "EV-train-0155", "annotation": "T1", "offsets": [[70, 80]], "source_surface": "thiệt_mạng", "offset_surface": " thiệt_mạn"}
+{"type": "brat_surface_mismatch", "dataset": "BKEE", "split": "train", "id": "EV-train-0155", "annotation": "T2", "offsets": [[91, 99]], "source_surface": "ngày 9/2", "offset_surface": " ngày 9/"}
+{"type": "brat_surface_mismatch", "dataset": "BKEE", "split": "train", "id": "EV-train-0155", "annotation": "T3", "offsets": [[155, 176]], "source_surface": "Florida và California", "offset_surface": " Florida và Californi"}
+{"type": "brat_surface_mismatch", "dataset": "BKEE", "split": "train", "id": "EV-train-0155", "annotation": "T4", "offsets": [[188, 194]], "source_surface": "tài_xế", "offset_surface": " tài_x"}
+{"type": "brat_surface_mismatch", "dataset": "BKEE", "split": "train", "id": "EV-train-0155", "annotation": "T5", "offsets": [[58, 66]], "source_surface": "11 người", "offset_surface": "\n11 ngườ"}
+{"type": "brat_surface_mismatch", "dataset": "BKEE", "split": "train", "id": "EV-train-0155", "annotation": "T6", "offsets": [[845, 855]], "source_surface": "thiệt_mạng", "offset_surface": "ã thiệt_mạ"}
+{"type": "brat_surface_mismatch", "dataset": "BKEE", "split": "train", "id": "EV-train-0155", "annotation": "T7", "offsets": [[862, 865]], "source_surface": "ôtô", "offset_surface": "3 ô"}
+{"type": "brat_surface_mismatch", "dataset": "BKEE", "split": "train", "id": "EV-train-0155", "annotation": "T8", "offsets": [[829, 836]], "source_surface": "6 người", "offset_surface": ", 6 ngư"}
+{"type": "brat_surface_mismatch", "dataset": "BKEE", "split": "train", "id": "EV-train-0155", "annotation": "T9", "offsets": [[904, 925]], "source_surface": "phía đông Los_Angeles", "offset_surface": "c phía đông Los_Angel"}
+{"type": "brat_surface_mismatch", "dataset": "BKEE", "split": "train", "id": "EV-train-0155", "annotation": "T10", "offsets": [[615, 639]], "source_surface": "ôtô Ford_Expecdition_SUV", "offset_surface": " ôtô Ford_Expecdition_SU"}
+{"type": "brat_surface_mismatch", "dataset": "BKEE", "split": "train", "id": "EV-train-0155", "annotation": "T11", "offsets": [[700, 745]], "source_surface": "tài_xế chiếc SUV và 4 người trên chiếc Sonata", "offset_surface": " tài_xế chiếc SUV và 4 người trên chiếc Sonat"}
+{"type": "brat_surface_mismatch", "dataset": "BKEE", "split": "train", "id": "EV-train-0155", "annotation": "T12", "offsets": [[746, 752]], "source_surface": "tử_nạn", "offset_surface": " tử_nạ"}
+{"type": "brat_surface_mismatch", "dataset": "BKEE", "split": "train", "id": "EV-train-0155", "annotation": "T13", "offsets": [[680, 693]], "source_surface": "rạng sáng 9-2", "offset_surface": " rạng sáng 9-"}
+{"type": "cross_line_brat_event", "dataset": "BKEE", "split": "train", "id": "EV-train-0155", "event": "E1", "source_lines": [1, 2]}
+{"type": "discontinuous_brat_mention", "dataset": "BKEE", "split": "train", "id": "EV-train-0188", "annotation": "T6", "offsets": [[137, 145], [146, 149]]}
+{"type": "cross_line_brat_event", "dataset": "BKEE", "split": "train", "id": "EV-train-0188", "event": "E2", "source_lines": [3, 4]}
+{"type": "cross_line_brat_event", "dataset": "BKEE", "split": "train", "id": "EV-train-0279", "event": "E1", "source_lines": [4, 5]}
+{"type": "discontinuous_brat_mention", "dataset": "BKEE", "split": "train", "id": "EV-train-0304", "annotation": "T8", "offsets": [[535, 544], [545, 596]]}
+{"type": "cross_line_brat_event", "dataset": "BKEE", "split": "train", "id": "EV-train-0304", "event": "E3", "source_lines": [4, 5]}
+{"type": "cross_line_brat_event", "dataset": "BKEE", "split": "train", "id": "EV-train-0351", "event": "E3", "source_lines": [4, 5]}
+{"type": "discontinuous_brat_mention", "dataset": "BKEE", "split": "train", "id": "EV-train-0418", "annotation": "T20", "offsets": [[979, 1009], [1010, 1031]]}
+{"type": "cross_line_brat_event", "dataset": "BKEE", "split": "train", "id": "EV-train-0418", "event": "E7", "source_lines": [10, 11]}
+{"type": "cross_line_brat_event", "dataset": "BKEE", "split": "train", "id": "EV-train-0418", "event": "E8", "source_lines": [10, 11]}
+{"type": "cross_line_brat_event", "dataset": "BKEE", "split": "train", "id": "EV-train-0451", "event": "E4", "source_lines": [8, 9]}
+{"type": "discontinuous_brat_mention", "dataset": "BKEE", "split": "train", "id": "EV-train-0566", "annotation": "T20", "offsets": [[979, 1009], [1010, 1031]]}
+{"type": "cross_line_brat_event", "dataset": "BKEE", "split": "train", "id": "EV-train-0566", "event": "E7", "source_lines": [10, 11]}
+{"type": "cross_line_brat_event", "dataset": "BKEE", "split": "train", "id": "EV-train-0566", "event": "E8", "source_lines": [10, 11]}
+{"type": "whitespace_only_line", "dataset": "BKEE", "split": "train", "id": "EV-train-0062", "index_line": 1115, "char_span": [1173, 1174]}
+{"type": "whitespace_only_line", "dataset": "BKEE", "split": "train", "id": "EV-train-0062", "index_line": 1116, "char_span": [1175, 1176]}
+{"type": "whitespace_only_line", "dataset": "BKEE", "split": "train", "id": "EV-train-0062", "index_line": 1146, "char_span": [3084, 3085]}
+{"type": "whitespace_only_line", "dataset": "BKEE", "split": "train", "id": "EV-train-0062", "index_line": 1147, "char_span": [3086, 3087]}
+{"type": "whitespace_only_line", "dataset": "BKEE", "split": "train", "id": "EV-train-0234", "index_line": 4500, "char_span": [68, 69]}
+{"type": "whitespace_only_line", "dataset": "BKEE", "split": "train", "id": "EV-train-0312", "index_line": 6013, "char_span": [3832, 3833]}
+{"type": "whitespace_only_line", "dataset": "BKEE", "split": "train", "id": "EV-train-0312", "index_line": 6014, "char_span": [3834, 3835]}
+{"type": "whitespace_only_line", "dataset": "BKEE", "split": "train", "id": "EV-train-0312", "index_line": 6034, "char_span": [5289, 5290]}
+{"type": "whitespace_only_line", "dataset": "BKEE", "split": "train", "id": "EV-train-0312", "index_line": 6035, "char_span": [5291, 5292]}
+{"type": "whitespace_only_line", "dataset": "BKEE", "split": "train", "id": "EV-train-0360", "index_line": 7000, "char_span": [1440, 1441]}
+{"type": "whitespace_only_line", "dataset": "BKEE", "split": "train", "id": "EV-train-0360", "index_line": 7001, "char_span": [1442, 1443]}
+{"type": "whitespace_only_line", "dataset": "BKEE", "split": "train", "id": "EV-train-0400", "index_line": 7817, "char_span": [1440, 1441]}
+{"type": "whitespace_only_line", "dataset": "BKEE", "split": "train", "id": "EV-train-0400", "index_line": 7818, "char_span": [1442, 1443]}
+{"type": "whitespace_only_line", "dataset": "BKEE", "split": "train", "id": "EV-train-0588", "index_line": 11698, "char_span": [4581, 4582]}
+{"type": "whitespace_only_line", "dataset": "BKEE", "split": "train", "id": "EV-train-0588", "index_line": 11699, "char_span": [4583, 4584]}
+{"type": "empty_events", "dataset": "VHE", "split": "unsplit", "line": 2269, "id": "dvsktt-s10994"}
+{"type": "mention_token_mismatch", "dataset": "GENEVA", "split": "train", "line": 1211, "id": "195_23771_4106156", "mention": "built", "span": [9, 10]}

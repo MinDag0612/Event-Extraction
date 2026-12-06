@@ -1,0 +1,135 @@
+{
+  "version": "curated-v3",
+  "policy": "Keep source rows and available source splits. Split VHE by text without deduplication or label reconciliation.",
+  "tokenization": {
+    "BKEE": "non-whitespace characters",
+    "VHE": "non-whitespace characters",
+    "PHEE": "non-whitespace characters",
+    "GENEVA": "source tokens"
+  },
+  "datasets": {
+    "BKEE": {
+      "source": "data/raw/BKEE/official-brat/data.gz",
+      "source_sha256": "28166a7bbcfd0b36a4786112687b8ef77f779b977db40130c571f0fb81bb15d4",
+      "unit": "document, with separate original sentence index",
+      "splits": {
+        "train": {
+          "documents": 632,
+          "sentences": 12601,
+          "events": 5351,
+          "arguments": 9729,
+          "brat_surface_mismatches": 13,
+          "whitespace_only_lines": 15,
+          "output_sha256": "337ced63b0d6b4197999c457317a6f76bb97019b5be45972e256cd43304b55cd"
+        },
+        "dev": {
+          "documents": 223,
+          "sentences": 4675,
+          "events": 1799,
+          "arguments": 3290,
+          "brat_surface_mismatches": 0,
+          "whitespace_only_lines": 0,
+          "output_sha256": "8eba30c8e1b9b5db840743a556e6fbc067ef7b116098d1f563ed30d438a0fa9f"
+        },
+        "test": {
+          "documents": 211,
+          "sentences": 4042,
+          "events": 1567,
+          "arguments": 2991,
+          "brat_surface_mismatches": 1,
+          "whitespace_only_lines": 4,
+          "output_sha256": "c3c867814bc5195719ba41b8a4518483966031f622fe78337a1fe78b01921838"
+        }
+      }
+    },
+    "VHE": {
+      "unsplit": {
+        "source": "data/raw/VHE/event.json",
+        "source_sha256": "8fd56b46eae6da336f04becc998b57a1923df604b983d00763e18109c4dadad6",
+        "samples": 4111,
+        "events": 5181,
+        "warnings": [],
+        "output_sha256": "714f1b59980f95f16b9387109e99a489eb5a12a17b1dbe290c93db80c14fef4f"
+      },
+      "split_policy": "80/10/10 target; SHA-256 of seed 42 and whitespace-normalized text",
+      "splits": {
+        "train": {
+          "samples": 3293,
+          "events": 4130,
+          "empty": 1,
+          "output_sha256": "0bd7a8ba434b87cb6d6b1ba47e51bcbdf56007aa1d9e8f380e3b007e8d304cf3"
+        },
+        "dev": {
+          "samples": 412,
+          "events": 517,
+          "empty": 0,
+          "output_sha256": "f83f5b80cbf1021842c45d0fef5e9dd844f77204e152ebafbc75d14cd7e3ed6f"
+        },
+        "test": {
+          "samples": 406,
+          "events": 534,
+          "empty": 0,
+          "output_sha256": "91c821231da5b9f4bfa47f40f76fc1a119625d320f056a71110b2851a639a30e"
+        }
+      }
+    },
+    "PHEE": {
+      "train": {
+        "source": "data/raw/PHEE/train.json",
+        "source_sha256": "a2d6cbdae3d95cb3a7e13439164c002041061f6f9823608af483c82d17a31f2b",
+        "samples": 2898,
+        "events": 3006,
+        "warnings": [],
+        "output_sha256": "069223dd535a71ced8e0361d5996e2ceaf8ba757871370e7d672b79fe03df0dc"
+      },
+      "dev": {
+        "source": "data/raw/PHEE/dev.json",
+        "source_sha256": "e1e24c0dfbe6f624e590a26d294f3082d0142ffc28b9da56761f1dd45e96aa53",
+        "samples": 961,
+        "events": 1003,
+        "warnings": [],
+        "output_sha256": "3c4d3397d4579c684879cfa3742a61d3bbad980e8599f76008501db4c60dae8e"
+      },
+      "test": {
+        "source": "data/raw/PHEE/test.json",
+        "source_sha256": "ca7e24a88f62e8201583e14f206cd4df5c543acc627abd195bea4df8acd9afdf",
+        "samples": 968,
+        "events": 1010,
+        "warnings": [],
+        "output_sha256": "15e37c8d5030ef00e1c04679f095961b91e04a135946c3a588eae1093c312910"
+      }
+    },
+    "GENEVA": {
+      "train": {
+        "source": "data/raw/GENEVA/train.json",
+        "source_sha256": "763e0953a41eae56f165a8d7f30787c33eb7d3beb6b6a438dc8c2a9f4a5966de",
+        "samples": 1968,
+        "events": 4170,
+        "warnings": [
+          {
+            "id": "195_23771_4106156",
+            "line": 1211,
+            "reason": "Mention/token mismatch: 'built' at 9:10"
+          }
+        ],
+        "output_sha256": "bc6dd1b245961d3930053cd81698d8a71cbc4516bccb5827342b060cfb9b150e"
+      },
+      "dev": {
+        "source": "data/raw/GENEVA/val.json",
+        "source_sha256": "df23646948f76c3240c555b31d0386929076814465275071ecf5349ee2d98c71",
+        "samples": 783,
+        "events": 1442,
+        "warnings": [],
+        "output_sha256": "8a31437c9c77bea0a4e1948b74b6367d5a2a479822930a0c0ca50337b13f857f"
+      },
+      "test": {
+        "source": "data/raw/GENEVA/test.json",
+        "source_sha256": "313cf9a334fb9d4e68244403cd01b7bd4e48530fee49b532bfd97f504e626627",
+        "samples": 933,
+        "events": 1893,
+        "warnings": [],
+        "output_sha256": "ae35d880ec1ec155e24c371b7464b86c500165561347c0e86a46e5cb3f6b0f0d"
+      }
+    }
+  }
+}

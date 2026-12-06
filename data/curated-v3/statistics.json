@@ -1,0 +1,239 @@
+{
+  "BKEE": {
+    "train": {
+      "samples": 632,
+      "empty": 9,
+      "multi_event": 575,
+      "events": 5351,
+      "triggers": 5351,
+      "arguments": 9729,
+      "argument_mentions": 9739,
+      "events_without_arguments": 477,
+      "event_types": 33,
+      "role_labels": 79,
+      "source_lines": 12601,
+      "lines_with_trigger": 4097,
+      "lines_without_trigger": 8504,
+      "whitespace_only_lines": 15,
+      "brat_surface_mismatches": 13,
+      "warnings": [],
+      "cross_line_brat_events": 14,
+      "cross_line_unified_events": 13
+    },
+    "dev": {
+      "samples": 223,
+      "empty": 3,
+      "multi_event": 206,
+      "events": 1799,
+      "triggers": 1799,
+      "arguments": 3290,
+      "argument_mentions": 3293,
+      "events_without_arguments": 187,
+      "event_types": 33,
+      "role_labels": 72,
+      "source_lines": 4675,
+      "lines_with_trigger": 1417,
+      "lines_without_trigger": 3258,
+      "whitespace_only_lines": 0,
+      "brat_surface_mismatches": 0,
+      "warnings": [],
+      "cross_line_brat_events": 7,
+      "cross_line_unified_events": 7
+    },
+    "test": {
+      "samples": 211,
+      "empty": 5,
+      "multi_event": 189,
+      "events": 1567,
+      "triggers": 1567,
+      "arguments": 2991,
+      "argument_mentions": 2997,
+      "events_without_arguments": 115,
+      "event_types": 33,
+      "role_labels": 61,
+      "source_lines": 4042,
+      "lines_with_trigger": 1261,
+      "lines_without_trigger": 2781,
+      "whitespace_only_lines": 4,
+      "brat_surface_mismatches": 1,
+      "warnings": [],
+      "cross_line_brat_events": 7,
+      "cross_line_unified_events": 7
+    },
+    "distinct_labels": {
+      "event_types": 33,
+      "role_labels": 93
+    }
+  },
+  "VHE": {
+    "unsplit": {
+      "samples": 4111,
+      "empty": 1,
+      "multi_event": 695,
+      "events": 5181,
+      "triggers": 5181,
+      "arguments": 13290,
+      "argument_mentions": 13290,
+      "events_without_arguments": 25,
+      "event_types": 33,
+      "role_labels": 11,
+      "warnings": []
+    },
+    "distinct_labels": {
+      "event_types": 33,
+      "role_labels": 11
+    },
+    "train": {
+      "samples": 3293,
+      "empty": 1,
+      "multi_event": 557,
+      "events": 4130,
+      "triggers": 4130,
+      "arguments": 10661,
+      "argument_mentions": 10661,
+      "events_without_arguments": 19,
+      "event_types": 33,
+      "role_labels": 11,
+      "warnings": []
+    },
+    "dev": {
+      "samples": 412,
+      "empty": 0,
+      "multi_event": 73,
+      "events": 517,
+      "triggers": 517,
+      "arguments": 1296,
+      "argument_mentions": 1296,
+      "events_without_arguments": 3,
+      "event_types": 27,
+      "role_labels": 10,
+      "warnings": []
+    },
+    "test": {
+      "samples": 406,
+      "empty": 0,
+      "multi_event": 65,
+      "events": 534,
+      "triggers": 534,
+      "arguments": 1333,
+      "argument_mentions": 1333,
+      "events_without_arguments": 3,
+      "event_types": 26,
+      "role_labels": 10,
+      "warnings": []
+    }
+  },
+  "PHEE": {
+    "train": {
+      "samples": 2898,
+      "empty": 0,
+      "multi_event": 102,
+      "events": 3006,
+      "triggers": 3006,
+      "arguments": 14323,
+      "argument_mentions": 15995,
+      "events_without_arguments": 0,
+      "event_types": 2,
+      "role_labels": 19,
+      "warnings": []
+    },
+    "dev": {
+      "samples": 961,
+      "empty": 0,
+      "multi_event": 41,
+      "events": 1003,
+      "triggers": 1003,
+      "arguments": 4866,
+      "argument_mentions": 5446,
+      "events_without_arguments": 0,
+      "event_types": 2,
+      "role_labels": 19,
+      "warnings": []
+    },
+    "test": {
+      "samples": 968,
+      "empty": 0,
+      "multi_event": 40,
+      "events": 1010,
+      "triggers": 1010,
+      "arguments": 4892,
+      "argument_mentions": 5453,
+      "events_without_arguments": 0,
+      "event_types": 2,
+      "role_labels": 19,
+      "warnings": []
+    },
+    "distinct_labels": {
+      "event_types": 2,
+      "role_labels": 19
+    }
+  },
+  "GENEVA": {
+    "train": {
+      "samples": 1968,
+      "empty": 0,
+      "multi_event": 1164,
+      "events": 4170,
+      "triggers": 4170,
+      "arguments": 6777,
+      "argument_mentions": 6777,
+      "events_without_arguments": 436,
+      "event_types": 115,
+      "role_labels": 206,
+      "warnings": [
+        {
+          "id": "195_23771_4106156",
+          "line": 1211,
+          "reason": "Mention/token mismatch: 'built' at 9:10"
+        }
+      ]
+    },
+    "dev": {
+      "samples": 783,
+      "empty": 0,
+      "multi_event": 376,
+      "events": 1442,
+      "triggers": 1442,
+      "arguments": 2383,
+      "argument_mentions": 2383,
+      "events_without_arguments": 137,
+      "event_types": 115,
+      "role_labels": 179,
+      "warnings": []
+    },
+    "test": {
+      "samples": 933,
+      "empty": 0,
+      "multi_event": 507,
+      "events": 1893,
+      "triggers": 1893,
+      "arguments": 3109,
+      "argument_mentions": 3109,
+      "events_without_arguments": 177,
+      "event_types": 115,
+      "role_labels": 196,
+      "warnings": []
+    },
+    "distinct_labels": {
+      "event_types": 115,
+      "role_labels": 220
+    }
+  },
+  "cross_split_identical_normalized_inputs": {
+    "BKEE_documents": {
+      "train_dev": 30,
+      "train_test": 32,
+      "dev_test": 11
+    },
+    "PHEE": {
+      "train_dev": 0,
+      "train_test": 0,
+      "dev_test": 0
+    },
+    "GENEVA": {
+      "train_dev": 26,
+      "train_test": 20,
+      "dev_test": 10
+    }
+  }
+}
