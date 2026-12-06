@@ -1,6 +1,14 @@
 # Ghi chú phương pháp chia VHE curated-v3
 
-VHE không công bố danh sách TRAIN, DEV và TEST. Bài báo ghi 4.114 mẫu, trong khi file `event.json` phát hành có 4.111 mẫu. Đối chiếu ID xác nhận curated-v3 giữ đủ 4.111 mẫu qua adapter và unified. Chưa xác định được nguyên nhân chênh lệch với bài báo.
+VHE không công bố danh sách TRAIN, DEV và TEST. Thống kê của bài báo và dữ liệu thực nghiệm được ghi riêng.
+
+| Nguồn | Mẫu | Sự kiện | Argument |
+| --- | ---: | ---: | ---: |
+| Bài báo | 4.114 | 5.213 | 7.423 |
+| File `event.json` công khai | 4.111 | 5.181 | 13.290 |
+| curated-v3, tổng TRAIN/DEV/TEST | 4.111 | 5.181 | 13.290 |
+
+Số argument của file công khai là tổng số mục trong các danh sách `arguments` của từng sự kiện. Đối chiếu theo ID và số argument của từng sự kiện xác nhận adapter, unified và bước chia tập giữ nguyên các số đếm. Lịch sử Git công khai chỉ ghi nhận một commit thay đổi file `event.json`. Chưa xác định được phiên bản hoặc quy tắc thống kê tương ứng với các số liệu trong bài báo.
 
 ## Lý do chọn 80/10/10
 
