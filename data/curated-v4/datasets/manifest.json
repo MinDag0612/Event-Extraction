@@ -1,0 +1,499 @@
+{
+  "version": "curated-v4",
+  "source_version": "curated-v3",
+  "source_manifest_sha256": "44489b9f4b2749dcd9c3bfb85767c07815b9a32e135af861926384280d80ed0d",
+  "policy": "Preserve every source sample in its original dataset and split; no resplitting or deduplication.",
+  "record_schema": [
+    "id",
+    "text",
+    "events"
+  ],
+  "output_format": "UTF-8 JSON Lines (.jsonl), one object per line.",
+  "span_convention": {
+    "tokenizer": "Python str.split() over text whitespace",
+    "indexing": "Zero-based, start-inclusive, end-exclusive token indices.",
+    "boundary_policy": "Expand a source span to all whitespace tokens that overlap its source character interval."
+  },
+  "event_schema": {
+    "event": [
+      "event_type",
+      "trigger",
+      "arguments"
+    ],
+    "trigger_mention": [
+      "text",
+      "span"
+    ],
+    "argument": [
+      "role",
+      "mentions"
+    ],
+    "argument_mention": [
+      "text",
+      "span"
+    ]
+  },
+  "dropped_auxiliary_fields": [
+    "char_span",
+    "mention_group",
+    "fragment_index",
+    "other non-canonical nested fields",
+    "tokens"
+  ],
+  "counts": {
+    "datasets": {
+      "BKEE": {
+        "train": {
+          "samples": 632,
+          "empty_event_samples": 9,
+          "multi_event_samples": 575,
+          "events": 5351,
+          "triggers": 5351,
+          "arguments": 9729,
+          "argument_mentions": 9739,
+          "spans": 15090,
+          "span_expansions": 229,
+          "source_span_text_mismatches": 0,
+          "whitespace_token_surface_mismatches": 229,
+          "distinct_event_types": 33,
+          "distinct_roles": 79,
+          "dropped_field_occurrences": {
+            "mention.char_span": 9739,
+            "mention.fragment_index": 9739,
+            "mention.mention_group": 9739
+          },
+          "output_samples": 632
+        },
+        "dev": {
+          "samples": 223,
+          "empty_event_samples": 3,
+          "multi_event_samples": 206,
+          "events": 1799,
+          "triggers": 1799,
+          "arguments": 3290,
+          "argument_mentions": 3293,
+          "spans": 5092,
+          "span_expansions": 58,
+          "source_span_text_mismatches": 0,
+          "whitespace_token_surface_mismatches": 58,
+          "distinct_event_types": 33,
+          "distinct_roles": 72,
+          "dropped_field_occurrences": {
+            "mention.char_span": 3293,
+            "mention.fragment_index": 3293,
+            "mention.mention_group": 3293
+          },
+          "output_samples": 223
+        },
+        "test": {
+          "samples": 211,
+          "empty_event_samples": 5,
+          "multi_event_samples": 189,
+          "events": 1567,
+          "triggers": 1567,
+          "arguments": 2991,
+          "argument_mentions": 2997,
+          "spans": 4564,
+          "span_expansions": 57,
+          "source_span_text_mismatches": 0,
+          "whitespace_token_surface_mismatches": 57,
+          "distinct_event_types": 33,
+          "distinct_roles": 61,
+          "dropped_field_occurrences": {
+            "mention.char_span": 2997,
+            "mention.fragment_index": 2997,
+            "mention.mention_group": 2997
+          },
+          "output_samples": 211
+        },
+        "total": {
+          "samples": 1066,
+          "empty_event_samples": 17,
+          "multi_event_samples": 970,
+          "events": 8717,
+          "triggers": 8717,
+          "arguments": 16010,
+          "argument_mentions": 16029,
+          "spans": 24746,
+          "span_expansions": 344,
+          "source_span_text_mismatches": 0,
+          "whitespace_token_surface_mismatches": 344,
+          "distinct_event_types": 33,
+          "distinct_roles": 93,
+          "dropped_field_occurrences": {
+            "mention.char_span": 16029,
+            "mention.fragment_index": 16029,
+            "mention.mention_group": 16029
+          }
+        }
+      },
+      "GENEVA": {
+        "train": {
+          "samples": 1968,
+          "empty_event_samples": 0,
+          "multi_event_samples": 1164,
+          "events": 4170,
+          "triggers": 4170,
+          "arguments": 6777,
+          "argument_mentions": 6777,
+          "spans": 10947,
+          "span_expansions": 11,
+          "source_span_text_mismatches": 3,
+          "whitespace_token_surface_mismatches": 14,
+          "distinct_event_types": 115,
+          "distinct_roles": 206,
+          "dropped_field_occurrences": {},
+          "output_samples": 1968
+        },
+        "dev": {
+          "samples": 783,
+          "empty_event_samples": 0,
+          "multi_event_samples": 376,
+          "events": 1442,
+          "triggers": 1442,
+          "arguments": 2383,
+          "argument_mentions": 2383,
+          "spans": 3825,
+          "span_expansions": 2,
+          "source_span_text_mismatches": 0,
+          "whitespace_token_surface_mismatches": 2,
+          "distinct_event_types": 115,
+          "distinct_roles": 179,
+          "dropped_field_occurrences": {},
+          "output_samples": 783
+        },
+        "test": {
+          "samples": 933,
+          "empty_event_samples": 0,
+          "multi_event_samples": 507,
+          "events": 1893,
+          "triggers": 1893,
+          "arguments": 3109,
+          "argument_mentions": 3109,
+          "spans": 5002,
+          "span_expansions": 1,
+          "source_span_text_mismatches": 0,
+          "whitespace_token_surface_mismatches": 1,
+          "distinct_event_types": 115,
+          "distinct_roles": 196,
+          "dropped_field_occurrences": {},
+          "output_samples": 933
+        },
+        "total": {
+          "samples": 3684,
+          "empty_event_samples": 0,
+          "multi_event_samples": 2047,
+          "events": 7505,
+          "triggers": 7505,
+          "arguments": 12269,
+          "argument_mentions": 12269,
+          "spans": 19774,
+          "span_expansions": 14,
+          "source_span_text_mismatches": 3,
+          "whitespace_token_surface_mismatches": 17,
+          "distinct_event_types": 115,
+          "distinct_roles": 220,
+          "dropped_field_occurrences": {}
+        }
+      },
+      "PHEE": {
+        "train": {
+          "samples": 2898,
+          "empty_event_samples": 0,
+          "multi_event_samples": 102,
+          "events": 3006,
+          "triggers": 3006,
+          "arguments": 14323,
+          "argument_mentions": 15995,
+          "spans": 19001,
+          "span_expansions": 5835,
+          "source_span_text_mismatches": 0,
+          "whitespace_token_surface_mismatches": 5835,
+          "distinct_event_types": 2,
+          "distinct_roles": 19,
+          "dropped_field_occurrences": {
+            "mention.char_span": 15995,
+            "mention.fragment_index": 15995,
+            "mention.mention_group": 15995
+          },
+          "output_samples": 2898
+        },
+        "dev": {
+          "samples": 961,
+          "empty_event_samples": 0,
+          "multi_event_samples": 41,
+          "events": 1003,
+          "triggers": 1003,
+          "arguments": 4866,
+          "argument_mentions": 5446,
+          "spans": 6449,
+          "span_expansions": 1825,
+          "source_span_text_mismatches": 0,
+          "whitespace_token_surface_mismatches": 1825,
+          "distinct_event_types": 2,
+          "distinct_roles": 19,
+          "dropped_field_occurrences": {
+            "mention.char_span": 5446,
+            "mention.fragment_index": 5446,
+            "mention.mention_group": 5446
+          },
+          "output_samples": 961
+        },
+        "test": {
+          "samples": 968,
+          "empty_event_samples": 0,
+          "multi_event_samples": 40,
+          "events": 1010,
+          "triggers": 1010,
+          "arguments": 4892,
+          "argument_mentions": 5453,
+          "spans": 6463,
+          "span_expansions": 1919,
+          "source_span_text_mismatches": 0,
+          "whitespace_token_surface_mismatches": 1919,
+          "distinct_event_types": 2,
+          "distinct_roles": 19,
+          "dropped_field_occurrences": {
+            "mention.char_span": 5453,
+            "mention.fragment_index": 5453,
+            "mention.mention_group": 5453
+          },
+          "output_samples": 968
+        },
+        "total": {
+          "samples": 4827,
+          "empty_event_samples": 0,
+          "multi_event_samples": 183,
+          "events": 5019,
+          "triggers": 5019,
+          "arguments": 24081,
+          "argument_mentions": 26894,
+          "spans": 31913,
+          "span_expansions": 9579,
+          "source_span_text_mismatches": 0,
+          "whitespace_token_surface_mismatches": 9579,
+          "distinct_event_types": 2,
+          "distinct_roles": 19,
+          "dropped_field_occurrences": {
+            "mention.char_span": 26894,
+            "mention.fragment_index": 26894,
+            "mention.mention_group": 26894
+          }
+        }
+      },
+      "VHE": {
+        "train": {
+          "samples": 3293,
+          "empty_event_samples": 1,
+          "multi_event_samples": 557,
+          "events": 4130,
+          "triggers": 4130,
+          "arguments": 10661,
+          "argument_mentions": 10661,
+          "spans": 14791,
+          "span_expansions": 6292,
+          "source_span_text_mismatches": 0,
+          "whitespace_token_surface_mismatches": 6292,
+          "distinct_event_types": 33,
+          "distinct_roles": 11,
+          "dropped_field_occurrences": {},
+          "output_samples": 3293
+        },
+        "dev": {
+          "samples": 412,
+          "empty_event_samples": 0,
+          "multi_event_samples": 73,
+          "events": 517,
+          "triggers": 517,
+          "arguments": 1296,
+          "argument_mentions": 1296,
+          "spans": 1813,
+          "span_expansions": 790,
+          "source_span_text_mismatches": 0,
+          "whitespace_token_surface_mismatches": 790,
+          "distinct_event_types": 27,
+          "distinct_roles": 10,
+          "dropped_field_occurrences": {},
+          "output_samples": 412
+        },
+        "test": {
+          "samples": 406,
+          "empty_event_samples": 0,
+          "multi_event_samples": 65,
+          "events": 534,
+          "triggers": 534,
+          "arguments": 1333,
+          "argument_mentions": 1333,
+          "spans": 1867,
+          "span_expansions": 845,
+          "source_span_text_mismatches": 0,
+          "whitespace_token_surface_mismatches": 845,
+          "distinct_event_types": 26,
+          "distinct_roles": 10,
+          "dropped_field_occurrences": {},
+          "output_samples": 406
+        },
+        "total": {
+          "samples": 4111,
+          "empty_event_samples": 1,
+          "multi_event_samples": 695,
+          "events": 5181,
+          "triggers": 5181,
+          "arguments": 13290,
+          "argument_mentions": 13290,
+          "spans": 18471,
+          "span_expansions": 7927,
+          "source_span_text_mismatches": 0,
+          "whitespace_token_surface_mismatches": 7927,
+          "distinct_event_types": 33,
+          "distinct_roles": 11,
+          "dropped_field_occurrences": {}
+        }
+      }
+    },
+    "overall": {
+      "train": {
+        "samples": 8791,
+        "empty_event_samples": 10,
+        "multi_event_samples": 2398,
+        "events": 16657,
+        "triggers": 16657,
+        "arguments": 41490,
+        "argument_mentions": 43172,
+        "spans": 59829,
+        "span_expansions": 12367,
+        "source_span_text_mismatches": 3,
+        "whitespace_token_surface_mismatches": 12370,
+        "distinct_event_types": 182,
+        "distinct_roles": 313,
+        "dropped_field_occurrences": {
+          "mention.char_span": 25734,
+          "mention.fragment_index": 25734,
+          "mention.mention_group": 25734
+        }
+      },
+      "dev": {
+        "samples": 2379,
+        "empty_event_samples": 3,
+        "multi_event_samples": 696,
+        "events": 4761,
+        "triggers": 4761,
+        "arguments": 11835,
+        "argument_mentions": 12418,
+        "spans": 17179,
+        "span_expansions": 2675,
+        "source_span_text_mismatches": 0,
+        "whitespace_token_surface_mismatches": 2675,
+        "distinct_event_types": 176,
+        "distinct_roles": 278,
+        "dropped_field_occurrences": {
+          "mention.char_span": 8739,
+          "mention.fragment_index": 8739,
+          "mention.mention_group": 8739
+        }
+      },
+      "test": {
+        "samples": 2518,
+        "empty_event_samples": 5,
+        "multi_event_samples": 801,
+        "events": 5004,
+        "triggers": 5004,
+        "arguments": 12325,
+        "argument_mentions": 12892,
+        "spans": 17896,
+        "span_expansions": 2822,
+        "source_span_text_mismatches": 0,
+        "whitespace_token_surface_mismatches": 2822,
+        "distinct_event_types": 175,
+        "distinct_roles": 283,
+        "dropped_field_occurrences": {
+          "mention.char_span": 8450,
+          "mention.fragment_index": 8450,
+          "mention.mention_group": 8450
+        }
+      },
+      "total": {
+        "samples": 13688,
+        "empty_event_samples": 18,
+        "multi_event_samples": 3895,
+        "events": 26422,
+        "triggers": 26422,
+        "arguments": 65650,
+        "argument_mentions": 68482,
+        "spans": 94904,
+        "span_expansions": 17864,
+        "source_span_text_mismatches": 3,
+        "whitespace_token_surface_mismatches": 17867,
+        "distinct_event_types": 182,
+        "distinct_roles": 340,
+        "dropped_field_occurrences": {
+          "mention.char_span": 42923,
+          "mention.fragment_index": 42923,
+          "mention.mention_group": 42923
+        }
+      }
+    }
+  },
+  "files": {
+    "BKEE/train.jsonl": {
+      "samples": 632,
+      "bytes": 3162165,
+      "sha256": "7ab7b2988d2130be375fb161a7829a25e7aa5fbe0c519149f89b05827c534d23"
+    },
+    "BKEE/dev.jsonl": {
+      "samples": 223,
+      "bytes": 1124591,
+      "sha256": "3bdb2b29b68b527457c25723c1cb94c396ccd7ef65bfe93933553e6132b13859"
+    },
+    "BKEE/test.jsonl": {
+      "samples": 211,
+      "bytes": 965626,
+      "sha256": "aa90eff8a286503383b74f58ddd819f3498aba87b04bfcd473b97289826a14ca"
+    },
+    "GENEVA/train.jsonl": {
+      "samples": 1968,
+      "bytes": 1318399,
+      "sha256": "c7af80a368e42c5883122d45ac14e0f3a57c8566bbfc773dd36f932cd8430e7c"
+    },
+    "GENEVA/dev.jsonl": {
+      "samples": 783,
+      "bytes": 470563,
+      "sha256": "cae0a80514ae91e88b0c8129f759227d71584a14cfb4a901ccc8d44abaaea4a2"
+    },
+    "GENEVA/test.jsonl": {
+      "samples": 933,
+      "bytes": 606145,
+      "sha256": "e7a380de67e17bea55ebb31672186881ae72095904163817bf7513cb4fa92177"
+    },
+    "PHEE/train.jsonl": {
+      "samples": 2898,
+      "bytes": 2018475,
+      "sha256": "b3da1817a89a45818ba17238b13c63feeaad70d1d72678e6370db86f94da7317"
+    },
+    "PHEE/dev.jsonl": {
+      "samples": 961,
+      "bytes": 682548,
+      "sha256": "e862cea544100a1a7b3ec3e349b463fe8ebe087a68ca911a271fc120209d3127"
+    },
+    "PHEE/test.jsonl": {
+      "samples": 968,
+      "bytes": 686465,
+      "sha256": "3b9127d451db8967ec0808ebfea2fcd009cc7a011490fd6b7fe87e7b8c379215"
+    },
+    "VHE/train.jsonl": {
+      "samples": 3293,
+      "bytes": 1715041,
+      "sha256": "e3f737f611d18eb22a1b7ca6af6ce5e87610360441d4c17d8f0025b382163fe7"
+    },
+    "VHE/dev.jsonl": {
+      "samples": 412,
+      "bytes": 210673,
+      "sha256": "f5e55d88979c6ee834cf74be1333b8470e7acf490d2156d76351f9722a6f0efc"
+    },
+    "VHE/test.jsonl": {
+      "samples": 406,
+      "bytes": 219873,
+      "sha256": "bfb0a9efb0acc9e7274b7eb49ea5750d20e1bad8c2ec9aec2f8dbe722abc3d3b"
+    }
+  }
+}
