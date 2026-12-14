@@ -4,4 +4,4 @@ Open `summary.csv` for the selected epoch, DEV and TEST average F1, and links to
 
 Match predictions to DEV or TEST gold by `id` within the same dataset and split. The gold data is in `data/curated-v4/datasets/` at revision `200e1fd3c3f77b3b3634b771f98571e753789122`. OneIE and Text2Event predictions contain structured events. Phi and Qwen TEST files store raw generated JSON in `prediction`.
 
-The snapshot includes 16 completed runs. Qwen BKEE is marked pending TEST.
+The snapshot includes 17 completed runs. For Qwen BKEE, `dev-epoch-scores.csv` has DEV scores for epochs 1–7. The archived DEV prediction files cover epochs 1–4 and 7.
