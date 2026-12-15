@@ -59,3 +59,8 @@ data/*
 !data/raw/**/download.sh
 !data/raw/**/download.py
 models/
+
+# Local credentials, downloads, and macOS metadata
+/[Ee][Ee].md
+/data_trained/
+.DS_Store
