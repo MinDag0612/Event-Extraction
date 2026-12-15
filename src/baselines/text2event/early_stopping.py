@@ -1,4 +1,4 @@
-"""DEV AC early stopping, independent from highest-score best checkpoint selection."""
+"""DEV F1 early stopping, independent from highest-score checkpoint selection."""
 from dataclasses import dataclass, asdict
 import math
 
@@ -19,7 +19,7 @@ class EarlyStopping:
 
     def update(self, score, active=True):
         if not math.isfinite(score) or not 0 <= score <= 1:
-            raise ValueError('DEV AC must be finite and in [0, 1]')
+            raise ValueError('DEV score must be finite and in [0, 1]')
         if not active or self.stopped:
             return self.stopped
         self.epochs_seen += 1

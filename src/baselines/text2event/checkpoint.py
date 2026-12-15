@@ -5,21 +5,6 @@ import torch
 from src.baselines.text2event.pilot_utils import save_state_atomic
 
 
-def same_training_except_full_stopping(previous, current):
-    """These options affect only the future full phase, never substructure."""
-    keys = {'patience', 'min_delta', 'min_full_epochs'}
-    return ({k: v for k, v in previous.items() if k not in keys}
-            == {k: v for k, v in current.items() if k not in keys})
-
-
-def compatible_checkpoint_signature(previous, current):
-    if previous == current:
-        return True
-    return (previous.get('stage') == current.get('stage') == 'substructure'
-            and set(previous) == set(current) == {'run', 'stage'}
-            and same_training_except_full_stopping(previous['run'], current['run']))
-
-
 def save_checkpoint(path, model, optimizer, scheduler, epoch, best, signature, early_stopping=None):
     state={'model':model.state_dict(),'optimizer':optimizer.state_dict(),'scheduler':scheduler.state_dict(),
            'epoch':epoch,'best':best,'signature':signature,'python_rng':random.getstate(),
@@ -31,8 +16,7 @@ def save_checkpoint(path, model, optimizer, scheduler, epoch, best, signature, e
 
 def restore_checkpoint(path,model,optimizer,scheduler,signature,early_stopping=None):
     state=torch.load(path,map_location='cpu',weights_only=False)
-    if not compatible_checkpoint_signature(state['signature'],signature):
-        raise ValueError('Resume configuration or data changed')
+    if state['signature']!=signature: raise ValueError('Resume configuration or data changed')
     if early_stopping is not None:
         if 'early_stopping' not in state: raise ValueError('Checkpoint lacks early stopping state')
         early_stopping.load_state_dict(state['early_stopping'])

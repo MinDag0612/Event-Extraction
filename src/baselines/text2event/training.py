@@ -2,6 +2,7 @@
 import json
 import math
 from pathlib import Path
+import struct
 import torch
 from torch.utils.data import Dataset
 from transformers import AutoConfig, AutoModelForSeq2SeqLM, AutoTokenizer, PreTrainedConfig
@@ -31,14 +32,30 @@ def embedding_report(model):
             'output_vocab': out.shape[0]}
 
 
+def equivalent_tokenizer_backends(saved, reference):
+    left, right = [json.loads(tokenizer.backend_tokenizer.to_str())
+                   for tokenizer in (saved, reference)]
+    if left == right:
+        return True
+    if any(payload.get('model', {}).get('type') != 'Unigram' for payload in (left, right)):
+        return False
+    # JSON round trips can emit a different decimal spelling of the same
+    # SentencePiece float32 score. Keep every other tokenizer field exact.
+    for payload in (left, right):
+        payload['model']['vocab'] = [
+            (piece, struct.pack('!f', score)) for piece, score in payload['model']['vocab']
+        ]
+    return left == right
+
+
 def load_components(config, tokenizer_path):
     tokenizer = AutoTokenizer.from_pretrained(tokenizer_path, local_files_only=True)
     reference = AutoTokenizer.from_pretrained(config['model_name'], revision=config['model_revision'])
     reference.add_special_tokens({'additional_special_tokens': config['additional_special_tokens']})
     if tokenizer.get_vocab() != reference.get_vocab():
         raise ValueError('Saved tokenizer vocabulary differs from pinned revision plus markers')
-    if tokenizer.backend_tokenizer.to_str() != reference.backend_tokenizer.to_str():
-        raise ValueError('Tokenizer normalizer/serialization differs from pinned tokenizer')
+    if not equivalent_tokenizer_backends(tokenizer, reference):
+        raise ValueError('Tokenizer settings or SentencePiece scores differ from pinned tokenizer')
     for marker in config['additional_special_tokens']:
         ids = tokenizer.encode(marker, add_special_tokens=False)
         if len(ids) != 1 or ids[0] == tokenizer.unk_token_id:
@@ -57,7 +74,8 @@ def load_components(config, tokenizer_path):
 
 
 class BundleDataset(Dataset):
-    def __init__(self, folder, split, tokenizer, max_source_length, max_target_length, stage="full", source_prefix=""):
+    def __init__(self, folder, split, tokenizer, max_source_length, max_target_length, stage="full",
+                 source_prefix="", original_text=False):
         if stage not in {"full", "trigger", "substructure"}: raise ValueError("Unknown curriculum stage")
         folder = Path(folder)
         rows = [json.loads(line) for line in (folder / f'{split}.json').read_text().splitlines()]
@@ -67,7 +85,7 @@ class BundleDataset(Dataset):
         self.examples = []
         seen = set()
         for row, sample in zip(rows, gold):
-            if sample['id'] in seen or convert(sample) != row:
+            if sample['id'] in seen or convert(sample, original_text) != row:
                 raise ValueError(f'Bundle alignment/content mismatch: {sample["id"]}')
             seen.add(sample['id'])
             source = tokenizer(source_prefix + row['text'], truncation=False)
@@ -76,11 +94,12 @@ class BundleDataset(Dataset):
                 import copy
                 simplified = copy.deepcopy(sample)
                 for event in simplified['events']: event['arguments'] = []
-                target_text = convert(simplified)['event']
+                target_text = convert(simplified, original_text)['event']
             if stage == 'substructure':
-                target_text = convert_substructure(sample)['event']
+                target_text = convert_substructure(sample, original_text)['event']
             target = tokenizer(target_text, truncation=False)['input_ids']
-            if len(source['input_ids']) > max_source_length or len(target) > max_target_length:
+            target_overflow = max_target_length is not None and len(target) > max_target_length
+            if len(source['input_ids']) > max_source_length or target_overflow:
                 raise ValueError(f'Length overflow (no truncation): {sample["id"]}')
             self.examples.append({'id': sample['id'], 'input_ids': source['input_ids'],
                                   'attention_mask': source['attention_mask'], 'labels': target})

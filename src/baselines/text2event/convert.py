@@ -18,14 +18,32 @@ def label(value):
     return value
 
 
-def records(row):
+def token_offsets(text, tokens):
+    """Align model-independent gold tokens with their original text."""
+    offsets = []
+    cursor = 0
+    for token in tokens:
+        start = text.find(token, cursor)
+        if start < 0 or text[cursor:start].strip():
+            raise ValueError(f"Cannot align token {token!r} at character {cursor}")
+        cursor = start + len(token)
+        offsets.append((start, cursor))
+    if text[cursor:].strip():
+        raise ValueError("Unified tokens do not cover the original text")
+    return offsets
+
+
+def records(row, original_text=False):
     validate(row)
     for token in row['tokens']:
         if SPECIAL.search(token):
             raise ValueError('Token contains reserved tree marker')
     result = []
+    offsets = token_offsets(row['text'], row['tokens']) if original_text else None
     def surface(m):
         a, b = m['span']
+        if offsets is not None:
+            return ' '.join(row['text'][offsets[a][0]:offsets[b-1][1]].split())
         return ' '.join(row['tokens'][a:b])
     for event in row['events']:
         args = [(label(a['role']), surface(m)) for a in event['arguments'] for m in a['mentions']]
@@ -35,12 +53,13 @@ def records(row):
     return result
 
 
-def convert(row):
+def convert(row, original_text=False):
     trees = []
-    for event in records(row):
+    for event in records(row, original_text):
         args = ' '.join(f'{OPEN} {role} {text} {CLOSE}' for role, text in event['roles'])
         trees.append(f"{OPEN} {event['type']} {event['trigger']} {args} {CLOSE}")
-    return {'text': ' '.join(row['tokens']), 'event': f"{OPEN} {' '.join(trees)} {CLOSE}"}
+    return {'text': row['text'] if original_text else ' '.join(row['tokens']),
+            'event': f"{OPEN} {' '.join(trees)} {CLOSE}"}
 
 
 def parse(sequence):
@@ -79,7 +98,8 @@ class AmbiguousSpan(ValueError):
     pass
 
 
-def to_unified(sequence, sample_id, text, tokens, ambiguity_policy="error", diagnostics=None, surface_normalizer=None):
+def to_unified(sequence, sample_id, text, tokens, ambiguity_policy="error", diagnostics=None,
+               surface_normalizer=None, original_text=False):
     """No gold labels accepted. Explicit heuristic mode never guarantees exact recovery."""
     if ambiguity_policy not in {"error", "nearest-trigger"}:
         raise ValueError("Unknown ambiguity policy")
@@ -87,16 +107,23 @@ def to_unified(sequence, sample_id, text, tokens, ambiguity_policy="error", diag
         value = surface_normalizer(value) if surface_normalizer else unicodedata.normalize('NFKC', value)
         return ' '.join(value.split())
     used_triggers = {}
+    offsets = token_offsets(text, tokens) if original_text else None
     def mention(surface, anchor=None, used=None):
         surface = normalized(surface)
         matches = []
         for i in range(len(tokens)):
             value = ''
             for j in range(i, len(tokens)):
-                value += (' ' if j > i else '') + tokens[j]
-                if normalized(value) == surface:
+                if offsets is None:
+                    value += (' ' if j > i else '') + tokens[j]
+                else:
+                    value = text[offsets[i][0]:offsets[j][1]]
+                candidate = normalized(value)
+                if candidate == surface:
                     matches.append((i, j + 1))
-                if len(normalized(value)) >= len(surface):
+                # A combining accent can change a match without adding a
+                # normalized character, e.g. x+a+acute in Vietnamese.
+                if len(candidate) > len(surface):
                     break
         if not matches:
             raise ValueError(f'Mention not in input: {surface!r}')
@@ -134,14 +161,15 @@ def write_schema(schema: Schema, path):
                              [list(mapping), sorted({r for rs in mapping.values() for r in rs}), mapping]) + '\n')
 
 
-def convert_substructure(row):
+def convert_substructure(row, original_text=False):
     """Upstream annotate_span layout: flat type-trigger and role-argument leaves.
 
     All leaves for a sentence share one root, not separate training examples.
     Preserve annotation multiplicity/order and negative sentences.
     """
     leaves = []
-    for event in records(row):
+    for event in records(row, original_text):
         leaves.append(f"{OPEN} {event['type']} {event['trigger']} {CLOSE}")
         leaves.extend(f'{OPEN} {role} {text} {CLOSE}' for role, text in event['roles'])
-    return {'text': ' '.join(row['tokens']), 'event': f"{OPEN} {' '.join(leaves)} {CLOSE}"}
+    return {'text': row['text'] if original_text else ' '.join(row['tokens']),
+            'event': f"{OPEN} {' '.join(leaves)} {CLOSE}"}

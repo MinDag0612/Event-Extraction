@@ -1,0 +1,30 @@
+{
+  "variant": "Text2Event mT5-base Curatedv3",
+  "model_name": "google/mt5-base",
+  "model_revision": "2eb15465c5dd7f72a8f7984306ad05ebc3dd1e1f",
+  "source_format": "original text; recover spans in shared Unified token coordinates",
+  "target_format": "upstream Text2Event tree",
+  "additional_special_tokens": [
+    "<extra_id_0>",
+    "<extra_id_1>"
+  ],
+  "resize_token_embeddings_to_tokenizer": true,
+  "max_source_length": 832,
+  "max_target_length": null,
+  "generation_max_new_tokens": 512,
+  "generation_batch_size": 4,
+  "truncation": false,
+  "span_policy": "nearest-trigger",
+  "surface_normalizer": "saved tokenizer backend normalizer",
+  "schema_policy": "train-observed event type and role inventory; no per-event role restriction",
+  "checkpoint_selection": "full DEV Avg F1 (TI, TC, AI, AC); earliest tie",
+  "constraint_repetition_policy": "none",
+  "constraint_decoder": "upstream-compatible",
+  "substructure_source_prefix": "span: ",
+  "full_source_prefix": "event: ",
+  "curriculum": "flat type-trigger and role-argument substructure -> full event tree",
+  "upstream_revision": "dbe5a0ae933d639980c8e1f62c141511c12cefd6",
+  "empty_root_penalty": 0.0,
+  "substructure_constraint_decoder": "upstream-compatible",
+  "original_text": true
+}

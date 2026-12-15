@@ -17,10 +17,9 @@ from transformers import get_constant_schedule_with_warmup, get_linear_schedule_
 from src.baselines.text2event.training import load_components, BundleDataset, BatchCollator, train_epoch
 from src.baselines.text2event.evaluation import evaluate_model
 from src.baselines.text2event.curriculum import evaluate_substructure
-from src.baselines.text2event.checkpoint import save_checkpoint, restore_checkpoint, save_best, same_training_except_full_stopping
+from src.baselines.text2event.checkpoint import save_checkpoint, restore_checkpoint, save_best
 from src.baselines.text2event.diagnostics import generation_summary
 from src.baselines.text2event.early_stopping import EarlyStopping
-from src.baselines.text2event.evaluation_trace import EvaluationTrace
 
 
 def build_scheduler(optimizer, loader_length, accumulation, epochs, kind, warmup_steps=0, warmup_ratio=None):
@@ -43,34 +42,55 @@ def prune_completed_stage(output):
         print(json.dumps({'pruned_completed_stage':str(output),'released_bytes':size}),flush=True)
 
 
+def start_measurement(device):
+    if device.type == 'cuda':
+        torch.cuda.synchronize(device)
+        torch.cuda.reset_peak_memory_stats(device)
+    return time.monotonic()
+
+
+def finish_measurement(device, began):
+    if device.type == 'cuda':
+        torch.cuda.synchronize(device)
+        peak = {'allocated_bytes': torch.cuda.max_memory_allocated(device),
+                'reserved_bytes': torch.cuda.max_memory_reserved(device)}
+    else:
+        peak = None
+    return time.monotonic() - began, peak
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--bundle',type=Path,required=True)
     p.add_argument('--dataset',choices=['BKEE','GENEVA','PHEE','VHE'],required=True)
-    p.add_argument('--config',type=Path,default=Path('configs/text2event/preparation.json'))
+    p.add_argument('--config',type=Path,default=Path('configs/text2event/curated-v3-fair.json'))
     p.add_argument('--output',type=Path,required=True)
-    p.add_argument('--epochs',type=int,default=30,help='FULL stage epochs, in addition to substructure')
+    p.add_argument('--epochs',type=int,default=20,help='FULL stage epochs, in addition to substructure')
     p.add_argument('--substructure-epochs',type=int,default=5)
     p.add_argument('--micro-batch',type=int,default=1)
-    p.add_argument('--accumulation',type=int,default=16)
-    p.add_argument('--lr',type=float,default=5e-5)
+    p.add_argument('--accumulation',type=int,default=8)
+    p.add_argument('--lr',type=float,default=1e-4)
     p.add_argument('--warmup-steps',type=int,default=0)
-    p.add_argument('--lr-scheduler',choices=['constant_with_warmup','linear'],default='constant_with_warmup')
+    p.add_argument('--lr-scheduler',choices=['constant_with_warmup','linear'],default='linear')
     p.add_argument('--warmup-ratio',type=float)
-    p.add_argument('--seed',type=int,default=421)
-    p.add_argument('--patience',type=int,default=5,help='Full-stage patience; 0 disables early stopping')
+    p.add_argument('--seed',type=int,default=42)
+    p.add_argument('--patience',type=int,default=3,help='Full-stage patience; 0 disables early stopping')
     p.add_argument('--min-delta',type=float,default=0.001)
-    p.add_argument('--min-full-epochs',type=int,default=5,help='No patience counted during these full epochs')
+    p.add_argument('--min-full-epochs',type=int,default=2,help='No patience counted during these full epochs')
     p.add_argument('--max-epochs-this-run',type=int,help='Invocation budget; stop at epoch boundary, resume with same signature')
     p.add_argument('--gradient-checkpointing',action='store_true')
     p.add_argument('--resume',action='store_true')
     p.add_argument('--final-evaluation',action='store_true')
+    p.add_argument('--test-budget-ablation',type=int,
+                   help='Also score TEST on the selected checkpoint with this generation cap')
     p.add_argument('--prune-completed-state',action='store_true',help='Remove completed substructure optimizer state; keep best weights and metrics')
     p.add_argument('--progress-every',type=int,default=0,help='Print training progress every N microbatches')
-    p.add_argument('--evaluation-progress',action='store_true',help='Persist per-sample DEV phases and constraint callback timings')
     p.add_argument('--device',default='cuda' if torch.cuda.is_available() else 'cpu')
     a=p.parse_args()
+    device=torch.device(a.device)
     if a.progress_every<0:p.error('Progress interval must be nonnegative')
+    if a.test_budget_ablation is not None and (a.test_budget_ablation < 1 or not a.final_evaluation):
+        p.error('A positive --test-budget-ablation requires --final-evaluation')
     if a.warmup_ratio is not None and (not 0<=a.warmup_ratio<1 or a.warmup_steps):
         p.error('Warmup ratio must be in [0,1); do not combine with warmup steps')
     if min(a.epochs,a.substructure_epochs,a.micro_batch,a.accumulation)<1 or a.lr<=0 or min(a.warmup_steps,a.patience,a.min_full_epochs)<0 or (a.max_epochs_this_run is not None and a.max_epochs_this_run<1):
@@ -80,7 +100,8 @@ def main():
     if a.resume and not (a.output/'run.json').exists():
         raise FileNotFoundError('Resume requires a new-curriculum run.json')
     config=json.loads(a.config.read_text());folder=a.bundle/a.dataset
-    signature={'implementation':'mt5-upstream-curriculum-es-v2','config':config,
+    signature={'implementation':'mt5-upstream-curriculum-curated-v3','config':config,
+        'metric_protocol':'micro TI/TC/AI/AC; macro average of four F1 values',
         'dataset':a.dataset, 'full_epochs':a.epochs,'substructure_epochs':a.substructure_epochs,
         'micro_batch':a.micro_batch,'accumulation':a.accumulation,'lr':a.lr,
         'scheduler':a.lr_scheduler,'warmup_steps':a.warmup_steps,'seed':a.seed,
@@ -88,15 +109,8 @@ def main():
         'files':{str(f.relative_to(a.bundle)):hashlib.sha256(f.read_bytes()).hexdigest()
                  for f in list(folder.glob('*'))+list((a.bundle/'tokenizer').glob('*')) if f.is_file()}}
     if a.warmup_ratio is not None:signature['warmup_ratio']=a.warmup_ratio
-    if a.resume:
-        previous=json.loads((a.output/'run.json').read_text())
-        if previous!=signature:
-            full_started=(a.output/'full').exists() and any((a.output/'full').iterdir())
-            if full_started or not same_training_except_full_stopping(previous,signature):
-                raise ValueError('Resume signature differs; only future full early stopping may change before full starts')
-            print(json.dumps({'resume_change':'future full early stopping',
-                              'patience':a.patience,'min_delta':a.min_delta,
-                              'min_full_epochs':a.min_full_epochs}),flush=True)
+    if a.resume and json.loads((a.output/'run.json').read_text())!=signature:
+        raise ValueError('Resume signature differs; old trigger-first runs cannot resume here')
     a.output.mkdir(parents=True,exist_ok=True)
     (a.output/'run.json').write_text(json.dumps(signature,indent=2)+'\n')
     random.seed(a.seed);torch.manual_seed(a.seed)
@@ -119,7 +133,8 @@ def main():
         # Match two independent training invocations: transfer weights only,
         # reset optimization and seed; resume within a stage restores full state.
         random.seed(a.seed);torch.manual_seed(a.seed)
-        ds=BundleDataset(folder,'train',tokenizer,config['max_source_length'],config['max_target_length'],stage,source_prefix=prefix)
+        ds=BundleDataset(folder,'train',tokenizer,config['max_source_length'],config['max_target_length'],
+                         stage,source_prefix=prefix,original_text=config.get('original_text',False))
         loader=DataLoader(ds,batch_size=a.micro_batch,shuffle=True,collate_fn=BatchCollator(tokenizer))
         optimizer=torch.optim.AdamW(model.parameters(),lr=a.lr,weight_decay=0.)
         scheduler,schedule=build_scheduler(optimizer,len(loader),a.accumulation,epochs,a.lr_scheduler,a.warmup_steps,a.warmup_ratio)
@@ -133,25 +148,27 @@ def main():
             print(json.dumps({'resumed_stage':stage,'completed_epochs':start,'scheduler_update':scheduler.last_epoch}),flush=True)
         for epoch in range(start,epochs):
             if stopper and stopper.stopped:break
-            began=time.monotonic()
+            began=start_measurement(device)
             print(json.dumps({'stage':stage,'epoch':epoch+1,'phase':'TRAIN_START'}),flush=True)
             extra={'progress_every':a.progress_every} if a.progress_every else {}
             metrics=train_epoch(model,loader,optimizer,scheduler,a.device,a.accumulation,**extra)
-            train_seconds=time.monotonic()-began
+            train_seconds,train_peak=finish_measurement(device,began)
             print(json.dumps({'stage':stage,'epoch':epoch+1,'phase':'DEV_START','train_seconds':train_seconds}),flush=True)
-            evaluation_started=time.monotonic()
-            trace={'observer':EvaluationTrace(output/f'epoch-{epoch+1}-trace.jsonl')} if a.evaluation_progress else {}
+            evaluation_started=start_measurement(device)
             if stage=='substructure':
-                scores,issues=evaluate_substructure(model,tokenizer,dev,folder/'event.schema',config,a.device,**trace)
+                scores,issues=evaluate_substructure(model,tokenizer,dev,folder/'event.schema',config,a.device)
                 score=scores['f1'];pred=None
             else:
-                scores,pred,issues=evaluate_model(model,tokenizer,dev,folder/'event.schema',config,a.device,**trace)
-                score=scores['AC']['f1'];metrics['generation']=generation_summary(pred,issues)
+                scores,pred,issues=evaluate_model(model,tokenizer,dev,folder/'event.schema',config,a.device)
+                score=scores['avg_f1'];metrics['generation']=generation_summary(pred,issues)
+            dev_seconds,dev_peak=finish_measurement(device,evaluation_started)
             if stopper:stopper.update(score)
             metrics.update(epoch=epoch+1,stage=stage,dev=scores,
-                           train_seconds=train_seconds, dev_seconds=time.monotonic()-evaluation_started,
+                           train_seconds=train_seconds, dev_seconds=dev_seconds,
+                           train_gpu_peak=train_peak, dev_gpu_peak=dev_peak,
+                           dev_generation_batch_size=config.get('generation_batch_size',1),
                            early_stopping=stopper.state_dict() if stopper else None,
-                           selection_metric='flat-label-surface-F1' if stage=='substructure' else 'DEV AC F1')
+                           selection_metric='flat-label-surface-F1' if stage=='substructure' else 'DEV Avg F1')
             if score>best:
                 best=score;save_best(output/'best.pt',model,epoch+1,best,stage_signature)
             save_checkpoint(output/'last.pt',model,optimizer,scheduler,epoch+1,best,stage_signature,early_stopping=stopper)
@@ -169,11 +186,22 @@ def main():
     state=torch.load(a.output/'full'/'best.pt',map_location='cpu',weights_only=False)
     model.load_state_dict(state['model'])
     if a.final_evaluation:
-        for split in ['train','test']:
-            gold=list(map(json.loads,(folder/f'{split}.gold.jsonl').read_text().splitlines()))
-            scores,pred,issues=evaluate_model(model,tokenizer,gold,folder/'event.schema',config,a.device)
-            (a.output/f'{split}-results.json').write_text(json.dumps({'checkpoint_epoch':state['epoch'],'scores':scores,'diagnostics':issues},ensure_ascii=False,indent=2)+'\n')
-            (a.output/f'{split}-predictions.json').write_text(json.dumps(pred,ensure_ascii=False)+'\n')
+        gold=list(map(json.loads,(folder/'test.gold.jsonl').read_text().splitlines()))
+        budgets=[config['generation_max_new_tokens']]
+        if a.test_budget_ablation is not None and a.test_budget_ablation not in budgets:
+            budgets.append(a.test_budget_ablation)
+        for i,budget in enumerate(budgets):
+            began=start_measurement(device)
+            eval_config=dict(config,generation_max_new_tokens=budget)
+            scores,pred,issues=evaluate_model(model,tokenizer,gold,folder/'event.schema',eval_config,a.device)
+            test_seconds,test_peak=finish_measurement(device,began)
+            stem='test' if i==0 else f'test-{budget}-tokens'
+            results=dict(checkpoint_epoch=state['epoch'],samples=len(gold),scores=scores,
+                         generation_max_new_tokens=budget,test_seconds=test_seconds,test_gpu_peak=test_peak,
+                         test_generation_batch_size=config.get('generation_batch_size',1),
+                         generation=generation_summary(pred,issues),diagnostics=issues)
+            (a.output/f'{stem}-results.json').write_text(json.dumps(results,ensure_ascii=False,indent=2)+'\n')
+            (a.output/f'{stem}-predictions.json').write_text(json.dumps(pred,ensure_ascii=False)+'\n')
         model.save_pretrained(a.output/'best-model');tokenizer.save_pretrained(a.output/'best-model')
     (a.output/'invocation.json').unlink(missing_ok=True)
     (a.output/'completion.json').write_text(json.dumps({'substructure':json.loads((a.output/'substructure/completion.json').read_text()),

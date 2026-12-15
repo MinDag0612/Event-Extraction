@@ -39,7 +39,7 @@ def increment(counts, label, node):
 class TreeConstraint:
     def __init__(self, tokenizer, schema_path, input_ids, original_tokens=None,
                  max_new_tokens=704, repetition_policy='source-occurrence',
-                 event_repeat_limit=1, argument_repeat_limit=1, flat=False, flat_repeat_limit=None, allow_empty_tree=True):
+                 event_repeat_limit=1, argument_repeat_limit=1, flat=False, flat_repeat_limit=None):
         if repetition_policy not in {'source-occurrence', 'none'}:
             raise ValueError('Unknown repetition policy')
         if max_new_tokens < 3:
@@ -48,7 +48,6 @@ class TreeConstraint:
             raise ValueError('Repeat limits must be positive integers')
         self.event_repeat_limit = event_repeat_limit
         self.argument_repeat_limit = argument_repeat_limit
-        self.allow_empty_tree = allow_empty_tree
         self.flat = flat
         self.flat_repeat_limit = flat_repeat_limit if flat_repeat_limit is not None else max(event_repeat_limit, argument_repeat_limit)
         if type(self.flat_repeat_limit) is not int or self.flat_repeat_limit < 1:
@@ -137,9 +136,8 @@ class TreeConstraint:
         if phase == 'start':
             return {self.o: {move(phase='root')}}
         if phase == 'root':
-            # Khi cấm cây rỗng, chỉ đóng root sau ít nhất một leaf/event.
-            # Không đọc gold; áp dụng cùng quy tắc cho mọi câu trong lượt thử.
-            out = {self.c: {move(phase='done')}} if self.allow_empty_tree or state.events else {}
+            # Cây rỗng vẫn hợp lệ. Chỉ mở event nếu còn type/mention khả dụng.
+            out = {self.c: {move(phase='done')}}
             following = move(phase='type', kind=None, value=(), role=None, arguments=())
             if self.choices(following):
                 out[self.o] = {following}
@@ -193,12 +191,6 @@ class TreeConstraint:
         raise ConstraintDeadEnd(f'Unknown state {state}')
 
     def minimum_completion(self, state):
-        # Ngân sách phải tính cả leaf bắt buộc, không chỉ root close + EOS.
-        if not self.allow_empty_tree and not state.events:
-            if state.phase == 'start':
-                return 1 + self.minimum_completion(replace(state, phase='root'))
-            if state.phase == 'root':
-                return 1 + self.minimum_completion(replace(state, phase='type', kind=None, value=(), role=None, arguments=()))
         fixed = {'start': 3, 'root': 2, 'done': 1, 'ended': 0, 'after_argument': 3}
         if state.phase in fixed:
             return fixed[state.phase]

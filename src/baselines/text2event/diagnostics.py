@@ -22,4 +22,7 @@ def generation_summary(predictions, diagnostics):
             'argument_mentions': arguments, 'repeated_events': repeated_events,
             'repeated_argument_mentions': repeated_arguments,
             'budget_constrained': sum(d.get('budget_constrained', False) for d in diagnostics),
+            'generation_limit_without_eos': sum(
+                d.get('reason') == 'generation_limit_without_eos' for d in diagnostics
+            ),
             'invalid_predictions': sum(d['status'] != 'ok' for d in diagnostics)}
