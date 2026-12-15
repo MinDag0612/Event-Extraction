@@ -6,6 +6,12 @@ def tokenize_with_offsets(text: str):
     return [m.group() for m in matches], [m.span() for m in matches]
 
 
+def tokenize_characters_with_offsets(text: str):
+    """Provide exact character boundaries without consulting annotations."""
+    offsets = [(index, index + 1) for index, char in enumerate(text) if not char.isspace()]
+    return [text[start:end] for start, end in offsets], offsets
+
+
 def char_to_token_span(text, offsets, span):
     start, end = span
     if not 0 <= start < end <= len(text):
