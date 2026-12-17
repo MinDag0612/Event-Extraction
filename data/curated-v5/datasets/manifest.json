@@ -1,0 +1,40 @@
+{
+  "version": "curated-v5",
+  "span_format": "zero-based, end-exclusive whitespace token offsets",
+  "datasets": {
+    "VHE": {
+      "source": "https://www.kaggle.com/datasets/md0612/vhe-adapted",
+      "splits": {
+        "train": {
+          "samples": 3293,
+          "sha256": "eda64e022fef9b75d2c178cdf5aa70d2b7eb04461d54f1abab8461c0e466bef3"
+        },
+        "dev": {
+          "samples": 412,
+          "sha256": "2564a811eb642e8fe0d9b921d907669ef336472b0313653892d670146fe8c6f5"
+        },
+        "test": {
+          "samples": 406,
+          "sha256": "144845b435d75f7b0e1b368c98fe361c0068e1487cb0d3293d6b22d02e4e771f"
+        }
+      }
+    },
+    "PHEE": {
+      "source": "https://www.kaggle.com/datasets/md0612/phee-adapted",
+      "splits": {
+        "train": {
+          "samples": 2898,
+          "sha256": "51943256d30fd381cd414027b0f5bd3c73eec836241af56f37beaa278b66f3e8"
+        },
+        "dev": {
+          "samples": 961,
+          "sha256": "c28cf296acb65ec335b499aea3281995c773754455534db79ad14f4ec02b22ae"
+        },
+        "test": {
+          "samples": 968,
+          "sha256": "6a0a76851353078ade4ba79b9c2a5f97eb473806ad802db4edb68eacbb0d3308"
+        }
+      }
+    }
+  }
+}
