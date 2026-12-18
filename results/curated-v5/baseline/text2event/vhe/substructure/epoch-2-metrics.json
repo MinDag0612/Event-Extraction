@@ -1,0 +1,24 @@
+{
+  "mean_microbatch_loss": 0.5815998201529704,
+  "optimizer_updates": 412,
+  "epoch": 2,
+  "stage": "substructure",
+  "dev": {
+    "precision": 0.5834532374100719,
+    "recall": 0.47593896713615025,
+    "f1": 0.524240465416936
+  },
+  "train_seconds": 805.4697223509997,
+  "dev_seconds": 204.3922307910002,
+  "train_gpu_peak": {
+    "allocated_bytes": 11685608960,
+    "reserved_bytes": 12660506624
+  },
+  "dev_gpu_peak": {
+    "allocated_bytes": 7263532544,
+    "reserved_bytes": 12660506624
+  },
+  "dev_generation_batch_size": 4,
+  "early_stopping": null,
+  "selection_metric": "flat-label-surface-F1"
+}

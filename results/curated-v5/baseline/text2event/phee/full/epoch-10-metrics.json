@@ -1,0 +1,62 @@
+{
+  "mean_microbatch_loss": 0.11321088757433108,
+  "optimizer_updates": 363,
+  "generation": {
+    "samples": 961,
+    "empty_predictions": 1,
+    "empty_rate": 0.001040582726326743,
+    "events": 960,
+    "argument_mentions": 4874,
+    "repeated_events": 0,
+    "repeated_argument_mentions": 65,
+    "budget_constrained": 0,
+    "generation_limit_without_eos": 0,
+    "invalid_predictions": 1
+  },
+  "epoch": 10,
+  "stage": "full",
+  "dev": {
+    "TI": {
+      "precision": 0.7052083333333333,
+      "recall": 0.6783567134268537,
+      "f1": 0.6915219611848825
+    },
+    "TC": {
+      "precision": 0.6885416666666667,
+      "recall": 0.6623246492985972,
+      "f1": 0.6751787538304392
+    },
+    "AI": {
+      "precision": 0.733433734939759,
+      "recall": 0.650200267022697,
+      "f1": 0.689313517338995
+    },
+    "AC": {
+      "precision": 0.7130380536494073,
+      "recall": 0.6366505755662829,
+      "f1": 0.6726826875919568
+    },
+    "avg_f1": 0.6821742299865684
+  },
+  "train_seconds": 731.4962992250003,
+  "dev_seconds": 550.2604663370003,
+  "train_gpu_peak": {
+    "allocated_bytes": 11679355904,
+    "reserved_bytes": 12878610432
+  },
+  "dev_gpu_peak": {
+    "allocated_bytes": 7172556800,
+    "reserved_bytes": 12878610432
+  },
+  "dev_generation_batch_size": 4,
+  "early_stopping": {
+    "patience": 3,
+    "min_delta": 0.001,
+    "reference": 0.6844099796938525,
+    "bad_epochs": 2,
+    "stopped": false,
+    "min_epochs": 2,
+    "epochs_seen": 10
+  },
+  "selection_metric": "DEV Avg F1"
+}

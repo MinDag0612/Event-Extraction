@@ -1,0 +1,25 @@
+{
+  "substructure": {
+    "stage": "substructure",
+    "epochs_completed": 5,
+    "best_dev_f1": 0.5869829115697077,
+    "early_stopping": null,
+    "stop_reason": "max_epochs"
+  },
+  "full": {
+    "stage": "full",
+    "epochs_completed": 14,
+    "best_dev_f1": 0.6902322360314074,
+    "early_stopping": {
+      "patience": 3,
+      "min_delta": 0.001,
+      "reference": 0.6902322360314074,
+      "bad_epochs": 3,
+      "stopped": true,
+      "min_epochs": 2,
+      "epochs_seen": 14
+    },
+    "stop_reason": "early_stopping"
+  },
+  "best_full_epoch": 11
+}
