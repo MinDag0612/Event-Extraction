@@ -1,0 +1,19 @@
+{
+  "eval_loss": 0.08110962808132172,
+  "eval_generation_seconds": 1504.9473374900008,
+  "eval_baseline_avg_f1": 0.5044128700715468,
+  "eval_baseline_valid_json_rate": 0.9733009708737864,
+  "eval_baseline_ti_f1": 0.4900105152471083,
+  "eval_baseline_tc_f1": 0.4668769716088328,
+  "eval_baseline_ai_f1": 0.5495420482930891,
+  "eval_baseline_ac_f1": 0.5112219451371571,
+  "eval_runtime": 1583.5419,
+  "eval_samples_per_second": 0.26,
+  "eval_steps_per_second": 0.26,
+  "epoch": 5.0,
+  "train_epoch_segment_seconds": 2219.792462550002,
+  "gpu_peak_allocated_bytes": [
+    8694025216,
+    12088355328
+  ]
+}
