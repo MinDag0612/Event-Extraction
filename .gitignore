@@ -72,3 +72,20 @@ models/
 /data/raw/PHEE/dev.json
 /data/raw/PHEE/source.json
 /data/raw/PHEE/train.json
+
+# Local run artifacts, credentials, and raw downloads
+/.kaggle-deploy/
+/EE.md
+.env
+.env.*
+!.env.example
+kaggle.json
+/checkpoints/
+/outputs/
+/runs/
+/wandb/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.log

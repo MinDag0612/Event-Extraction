@@ -1,0 +1,45 @@
+{
+  "dataset": "BKEE",
+  "epoch": 20,
+  "source": "thuyngan0407/baseline-oneie-bkee-curatedv4",
+  "sha256": "10a8114277ea9c029c9b6f606b7eb2d288b1c015f7dd1c507615ad8d80f4efcf",
+  "expected_predictions": "f2dae155481297e7070821ba380fce9b73826d3983cd66cb18d2b8dd04973a74",
+  "samples": 4042,
+  "bundle_sha256": "2ad4f435566cd8b120cbcdf6cf02c0612b60d40abac7b37727e28cbae149a0d1",
+  "gpu": "Tesla T4",
+  "torch_version": "2.11.0+cu130",
+  "cuda": "13.0",
+  "batch": 4,
+  "beam": 5,
+  "seconds": 131.88718810100005,
+  "loaded_bytes": 719850496,
+  "peak_bytes": 862739968,
+  "peak_gib": 0.8034892082214355,
+  "extra_bytes": 142889472,
+  "predictions_match": true,
+  "prediction_sha256": "f2dae155481297e7070821ba380fce9b73826d3983cd66cb18d2b8dd04973a74",
+  "scores": {
+    "TI": {
+      "precision": 0.582063305978898,
+      "recall": 0.6336949585194639,
+      "f1": 0.6067827681026581
+    },
+    "TC": {
+      "precision": 0.55978898007034,
+      "recall": 0.6094447989789407,
+      "f1": 0.5835624809043691
+    },
+    "AI": {
+      "precision": 0.47820672478206727,
+      "recall": 0.5242320819112628,
+      "f1": 0.5001628134158255
+    },
+    "AC": {
+      "precision": 0.4205318491032777,
+      "recall": 0.46227056424201224,
+      "f1": 0.4404145077720208
+    },
+    "avg_f1": 0.5327306425487184
+  },
+  "original_test_scores_match": true
+}
