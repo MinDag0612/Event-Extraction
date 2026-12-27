@@ -2,18 +2,44 @@
 
 Dự án trích xuất sự kiện từ văn bản trên bốn bộ dữ liệu BKEE, GENEVA, PHEE và VHE. Các thí nghiệm so sánh hai baseline OneIE và Text2Event với các mô hình ngôn ngữ tinh chỉnh bằng LoRA.
 
-## Tác giả
+## Thông tin đồ án
 
-- Phan Việt Quan
-- Tôn Minh Đăng
+- **Trường** — Đại học Tôn Đức Thắng
+- **Khoa** — Công nghệ Thông tin
+- **Ngành** — Kỹ thuật phần mềm
+- **Tác giả**
+  - Tôn Minh Đăng — MSSV 523H0011
+  - Phan Việt Quan — MSSV 523H0082
+- **Giảng viên hướng dẫn** — ThS. Dung Cam Quang
+- **Năm học** — 2026–2027
 
-## Sử dụng thư mục bản nộp
+## Cấu trúc thư mục
 
-Giải nén hoặc sao chép toàn bộ thư mục bản nộp vào máy. Mở terminal tại thư mục chứa `README.md` này và giữ nguyên cấu trúc thư mục để các đường dẫn trong hướng dẫn hoạt động.
+- `data/` — Dữ liệu đã chuẩn hóa để huấn luyện và đánh giá.
+  - `BKEE/`, `GENEVA/`, `PHEE/`, `VHE/` — Mỗi bộ có `train.jsonl`, `dev.jsonl` và `test.jsonl`.
+- `src/` — Mã nguồn dùng chung cho dự án.
+  - `adapter/` và `unified_format/` — Chuyển đổi dữ liệu về định dạng sự kiện thống nhất.
+  - `baselines/` — Mã chuẩn bị dữ liệu, huấn luyện và suy luận cho các baseline.
+  - `metrics/` — Tính precision, recall và F1 cho các tác vụ trích xuất sự kiện.
+- `results/` — Dự đoán và điểm đánh giá đã lưu.
+  - `baseline/` trong từng bộ kết quả — Kết quả của OneIE và Text2Event.
+  - `slm/` trong từng bộ kết quả — Kết quả của các mô hình ngôn ngữ. Thư mục theo mô hình và bộ dữ liệu chứa dự đoán Dev theo epoch (nếu có) và kết quả Test của checkpoint đã chọn.
+- `model/` — Notebook huấn luyện và suy luận theo mô hình.
+  - `notebooks/train_and_prediction/` — Notebook huấn luyện và tạo dự đoán.
+  - `notebooks/evaluation/` — Notebook đánh giá checkpoint.
+- `notebooks/` — Notebook xử lý dữ liệu, thí nghiệm baseline và phân tích.
+  - `adapters/` — Ví dụ chuyển đổi dữ liệu.
+  - `baselines/` và `experiments/` — Notebook chạy baseline và các thí nghiệm bổ sung.
+  - `metrics/` — Notebook chấm điểm và phân tích kết quả.
+- `configs/` và `scripts/` — Cấu hình và lệnh chạy các thí nghiệm.
+- `docs/` và `reports/` — Tài liệu kỹ thuật và báo cáo kết quả bổ sung.
 
-- `data/` chứa bốn bộ dữ liệu đã chia Train, Dev và Test.
-- `src/` chứa mã xử lý và chấm điểm. `model/` và `notebooks/` chứa notebook thí nghiệm.
-- `results/` chứa dự đoán và kết quả đã lưu. Có thể kiểm tra kết quả trên CPU theo mục **Chấm lại dự đoán có sẵn**.
+## Hướng dẫn sử dụng thư mục bản nộp
+
+1. Sao chép hoặc giải nén toàn bộ thư mục mã nguồn vào máy. Mở terminal tại thư mục chứa `README.md`.
+2. Muốn xem kết quả đã lưu, mở `results/` và chọn mô hình cùng bộ dữ liệu cần xem.
+3. Muốn kiểm tra lại điểm trên máy cá nhân, làm theo mục **Chấm lại dự đoán có sẵn**. Ví dụ chạy trên CPU.
+4. Muốn huấn luyện hoặc suy luận lại, làm theo mục **Chạy notebook huấn luyện** để chọn notebook và chuẩn bị môi trường phù hợp.
 
 ## Cài đặt
 
