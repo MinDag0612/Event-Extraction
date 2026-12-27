@@ -1,111 +1,82 @@
 # Event Extraction
 
-## Environment
+Dự án trích xuất sự kiện từ văn bản trên bốn bộ dữ liệu BKEE, GENEVA, PHEE và VHE. Các thí nghiệm so sánh hai baseline OneIE và Text2Event với các mô hình ngôn ngữ tinh chỉnh bằng LoRA.
 
-This project uses [uv](https://docs.astral.sh/uv/) for Python environment and dependency management.
+## Cài đặt
 
-Python version: **3.11**
-
-## Setup
-
-After cloning the repository:
+Chạy các lệnh từ thư mục gốc của repo. Môi trường dự án dùng Python 3.11 và [uv](https://docs.astral.sh/uv/).
 
 ```bash
-uv sync
+uv sync --locked
 ```
 
-Download the official BKEE processed dataset (CC BY-NC 4.0):
+Có thể chạy ví dụ chấm điểm bên dưới bằng Python 3.11 trực tiếp vì ví dụ chỉ dùng thư viện chuẩn và bộ chấm điểm trong repo.
+
+## Dữ liệu bản nộp
+
+| Bộ dữ liệu | Thư mục | Train | Dev | Test |
+| --- | --- | ---: | ---: | ---: |
+| BKEE | [`data/BKEE/`](data/BKEE/) | 12.601 | 4.675 | 4.042 |
+| GENEVA | [`data/GENEVA/`](data/GENEVA/) | 1.968 | 783 | 933 |
+| PHEE | [`data/PHEE/`](data/PHEE/) | 2.898 | 961 | 968 |
+| VHE | [`data/VHE/`](data/VHE/) | 3.293 | 412 | 406 |
+
+Mỗi thư mục chứa `train.jsonl`, `dev.jsonl` và `test.jsonl`. Mỗi dòng là một mẫu gồm ID, văn bản và nhãn sự kiện. Dùng Train để huấn luyện, Dev để chọn checkpoint và Test để báo cáo điểm. Các tệp đã có trong Git, có thể dùng ngay sau khi clone.
+
+## Chấm lại dự đoán có sẵn
+
+Ví dụ dưới đây chấm Qwen3-4B trên VHE Test bằng [bộ chấm điểm của dự án](src/metrics/). Lệnh ghép dự đoán với nhãn theo ID và in precision, recall, F1 cho TI, TC, AI và AC. Bước này chạy trên CPU và dùng dự đoán đã lưu trong [`results/`](results/).
 
 ```bash
-bash data/raw/BKEE/download.sh
+python3 - <<'PY'
+import json
+from pathlib import Path
+
+from src.metrics.evaluator import Evaluator
+
+
+def load_by_id(path):
+    samples = {}
+    with path.open(encoding="utf-8") as stream:
+        for line in stream:
+            sample = json.loads(line)
+            sample_id = sample["id"]
+            if sample_id in samples:
+                raise ValueError(f"ID trùng trong {path}: {sample_id}")
+            samples[sample_id] = sample
+    return samples
+
+
+def parse_prediction(text):
+    try:
+        prediction = json.loads(text)
+    except (json.JSONDecodeError, TypeError):
+        return {"events": []}
+    if isinstance(prediction, dict) and isinstance(prediction.get("events"), list):
+        return prediction
+    return {"events": []}
+
+
+gold = load_by_id(Path("data/VHE/test.jsonl"))
+prediction_path, = Path("results").glob(
+    "*/slm/qwen3-4b/vhe/test-ordinary-predictions.jsonl"
+)
+saved = load_by_id(prediction_path)
+if gold.keys() != saved.keys():
+    raise ValueError("Danh sách ID của dự đoán và nhãn không khớp")
+
+predictions = [parse_prediction(saved[sample_id]["prediction"]) for sample_id in gold]
+scores = Evaluator().evaluate_on_all_sample(predictions, list(gold.values()))
+print(json.dumps(scores, indent=2))
+PY
 ```
 
-This creates `train.json`, `dev.json`, and `test.json` under
-`data/raw/BKEE/`. The upstream files use JSON Lines format even though their
-extension is `.json`; the project loaders handle this automatically.
+Kết quả mẫu trên 406 mẫu VHE Test có F1 lần lượt **48,07** (TI), **44,10** (TC), **54,66** (AI) và **51,63** (AC) trên thang 0–100.
 
-Download the official RAMS 1.0 dataset:
+## Chạy notebook huấn luyện
 
-```bash
-uv run python data/raw/RAMS/download.py
-```
+1. **SLM.** Chọn notebook theo model và bộ dữ liệu trong [`model/`](model/). Mở notebook trong Kaggle hoặc Colab theo môi trường ghi trong notebook, bật GPU và bật Internet nếu cần tải trọng số. Kiểm tra ô cấu hình đầu vào, thư mục kết quả và checkpoint trước khi chạy. Một số notebook được lưu theo cấu hình của lần chạy gốc và kiểm tra checksum dữ liệu. Khi tái lập một lần chạy gốc, dùng đúng đầu vào mà notebook yêu cầu. Khi chạy thí nghiệm mới với dữ liệu bản nộp, cấu hình loader dùng ba split trong `data/<DATASET>/` và đối chiếu checksum với các tệp đó.
+2. **OneIE.** Mở notebook tương ứng trong [`notebooks/baselines/`](notebooks/baselines/), gắn bundle OneIE có manifest mà notebook yêu cầu và chạy chế độ `check`. Khi kiểm tra thành công, bật GPU và chạy `smoke`, sau đó trỏ `SMOKE_RUN` đến kết quả smoke và chọn `full`. Xem [hướng dẫn cấu hình OneIE](docs/ONEIE_CURATED.md).
+3. **Text2Event.** Mở notebook `Text2Event_*` theo bộ dữ liệu trong [`notebooks/experiments/`](notebooks/experiments/). Gắn các artifact được liệt kê ở ô cấu hình đầu notebook, gồm runtime, dữ liệu đã chuyển sang định dạng Text2Event và checkpoint khởi tạo nếu notebook yêu cầu. Chạy các ô kiểm tra đầu vào trước khi huấn luyện hoặc suy luận.
 
-This creates `train.jsonlines`, `dev.jsonlines`, and `test.jsonlines` under
-`data/raw/RAMS/`.
-
-This will create the virtual environment and install all dependencies from pyproject.toml and uv.lock.
-
-```bash
-Run Python
-
-```
-
-Run Python inside the project environment with:
-
-```bash
-uv run python
-```
-
-Run a Python module:
-
-```bash
-uv run python -m src.adapter.MAVEN_adapter
-```
-
-## Import rules
-
-Use absolute imports for code inside this project, beginning with `src.`. This
-ensures imports work consistently when the code is run as a module.
-
-```python
-# Correct
-from src.unified_format.event import Event
-
-# Do not use relative imports for project modules
-from .event import Event
-```
-
-Always run project code from the repository root with `uv run python -m`, using
-the module path (file path without `.py`, with `/` replaced by `.`):
-
-```bash
-# src/adapter/MAVEN_adapter.py
-uv run python -m src.adapter.MAVEN_adapter
-
-# main.py
-uv run python -m main
-```
-Add a dependency
-
-If you need to install a new package:
-
-```bash
-uv add <package-name>
-```
-
-Example:
-
-```bash
-uv add pandas
-```
-
-Do not manually modify uv.lock.
-
-After adding dependencies, commit both:
-
-```bash
-pyproject.toml
-uv.lock
-```
-so other members can run:
-
-```bash
-uv sync
-```
-
-to update their environment.
-
-## Shared data pipeline
-
-Raw → dataset adapters → Unified → curated-v2 → model converter.
-See [reproduction and OneIE conversion](docs/DATA_FLOW.md).
+Các bundle và trọng số huấn luyện cần được cung cấp riêng theo cấu hình notebook. Dùng ví dụ chấm điểm để kiểm tra kết quả lưu trong repo mà không cần tải các artifact đó.
