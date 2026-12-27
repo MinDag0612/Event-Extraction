@@ -2,6 +2,19 @@
 
 Dự án trích xuất sự kiện từ văn bản trên bốn bộ dữ liệu BKEE, GENEVA, PHEE và VHE. Các thí nghiệm so sánh hai baseline OneIE và Text2Event với các mô hình ngôn ngữ tinh chỉnh bằng LoRA.
 
+## Tác giả
+
+- Phan Việt Quan
+- Tôn Minh Đăng
+
+## Sử dụng thư mục bản nộp
+
+Giải nén hoặc sao chép toàn bộ thư mục bản nộp vào máy. Mở terminal tại thư mục chứa `README.md` này và giữ nguyên cấu trúc thư mục để các đường dẫn trong hướng dẫn hoạt động.
+
+- `data/` chứa bốn bộ dữ liệu đã chia Train, Dev và Test.
+- `src/` chứa mã xử lý và chấm điểm. `model/` và `notebooks/` chứa notebook thí nghiệm.
+- `results/` chứa dự đoán và kết quả đã lưu. Có thể kiểm tra kết quả trên CPU theo mục **Chấm lại dự đoán có sẵn**.
+
 ## Cài đặt
 
 Chạy các lệnh từ thư mục gốc của repo. Môi trường dự án dùng Python 3.11 và [uv](https://docs.astral.sh/uv/).
