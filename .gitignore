@@ -23,55 +23,16 @@ wheels/
 # Jupyter
 .ipynb_checkpoints/
 
-# Raw datasets are downloaded locally and must not be committed. Keep the
-# download script so collaborators can reproduce the data setup.
-data/raw/*
-!data/raw/MAVEN-Arg/
-!data/raw/MAVEN-Arg/download.sh
-
-
-
-
 test.json
-!data/raw/BKEE/
-data/raw/BKEE/*
-!data/raw/BKEE/download.sh
 
-!data/raw/GENEVA/
-data/raw/GENEVA/*
-!data/raw/GENEVA/download.py
-
-!data/raw/RAMS/
-data/raw/RAMS/*
-!data/raw/RAMS/download.py
-
-!data/raw/VHE/
-data/raw/VHE/*
-!data/raw/VHE/download.py
-
-data/processed/VHE/
-data/processed/GENEVA/
-
-# Local datasets and model weights are not committed.
-data/*
-!data/raw/
-!data/raw/**/
-!data/raw/**/download.sh
-!data/raw/**/download.py
+# Local datasets and model weights
+/data/*
 models/
 
 # Local credentials, downloads, and macOS metadata
 /[Ee][Ee].md
 /data_trained/
 .DS_Store
-
-# Local raw dataset downloads
-/data/raw/BKEE/official-brat/
-/data/raw/GENEVA/data/
-/data/raw/PHEE/LICENSE
-/data/raw/PHEE/dev.json
-/data/raw/PHEE/source.json
-/data/raw/PHEE/train.json
 
 # Local run artifacts, credentials, and raw downloads
 /.kaggle-deploy/

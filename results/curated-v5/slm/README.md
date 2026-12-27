@@ -22,4 +22,4 @@ Each row links to the model outputs and the final Kaggle session. The selected e
 - `test-ordinary-*` contains the main TEST predictions and scores. Where available, `test-schema-*` records a separate constrained decoding run.
 - Timing fields for resumed sessions can cover only a segment of an epoch or evaluation.
 
-Predictions were checked against the split IDs and rescored using the [shared evaluator](../../../src/metrics/) and [Curated-v5 splits](../../../data/curated-v5/datasets/). The Qwen3-4B PHEE metrics for epochs 1–4 come from the [initial session](https://www.kaggle.com/code/xuanquangvo/qwen3-4b-phee-lora-curatedv5/versions/1).
+Predictions were checked against the split IDs and rescored using the [shared evaluator](../../../src/metrics/) and the [PHEE splits](../../../data/PHEE/) and [VHE splits](../../../data/VHE/). The Qwen3-4B PHEE metrics for epochs 1–4 come from the [initial session](https://www.kaggle.com/code/xuanquangvo/qwen3-4b-phee-lora-curatedv5/versions/1).

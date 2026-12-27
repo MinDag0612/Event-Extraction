@@ -80,3 +80,5 @@ Kết quả mẫu trên 406 mẫu VHE Test có F1 lần lượt **48,07** (TI), 
 3. **Text2Event.** Mở notebook `Text2Event_*` theo bộ dữ liệu trong [`notebooks/experiments/`](notebooks/experiments/). Gắn các artifact được liệt kê ở ô cấu hình đầu notebook, gồm runtime, dữ liệu đã chuyển sang định dạng Text2Event và checkpoint khởi tạo nếu notebook yêu cầu. Chạy các ô kiểm tra đầu vào trước khi huấn luyện hoặc suy luận.
 
 Các bundle và trọng số huấn luyện cần được cung cấp riêng theo cấu hình notebook. Dùng ví dụ chấm điểm để kiểm tra kết quả lưu trong repo mà không cần tải các artifact đó.
+
+Để tái lập notebook phân tích dùng đường dẫn dữ liệu cũ, lấy snapshot trước khi dọn thư mục và đặt `EE_ARCHIVE` trỏ tới thư mục checkout đó. [Snapshot thí nghiệm](https://github.com/MinDag0612/Event-Extraction/tree/e4734e79f5bec76f2f4145de8750eb76cf446952)
