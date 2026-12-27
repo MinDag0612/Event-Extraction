@@ -89,3 +89,9 @@ kaggle.json
 *.ckpt
 *.safetensors
 *.log
+
+# Submission datasets
+!/data/BKEE/
+!/data/GENEVA/
+!/data/PHEE/
+!/data/VHE/
